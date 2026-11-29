@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It | inRay Labs Blog</title>
+  <meta name="description" content="Paper counts run most stockrooms — until a fast seller runs out. StockFlow keeps one live count with reorder points and alerts you before the shelf empties.">
+  <link rel="canonical" href="https://inraylabs.com/blog/stock-counted-on-paper-and-how-simple-inventory-fixes-it/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It">
+  <meta property="og:description" content="Paper counts run most stockrooms — until a fast seller runs out. StockFlow keeps one live count with reorder points and alerts you before the shelf empties.">
+  <meta property="og:url" content="https://inraylabs.com/blog/stock-counted-on-paper-and-how-simple-inventory-fixes-it/">
+  <meta property="og:image" content="/blog/assets/images/stock-counted-on-paper-and-how-simple-inventory-fixes-it.jpg">
+  <meta property="article:published_time" content="2026-11-29T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It">
+  <meta name="twitter:description" content="Paper counts run most stockrooms — until a fast seller runs out. StockFlow keeps one live count with reorder points and alerts you before the shelf empties.">
+  <meta name="twitter:image" content="/blog/assets/images/stock-counted-on-paper-and-how-simple-inventory-fixes-it.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It",
+    "description": "Paper counts run most stockrooms — until a fast seller runs out. StockFlow keeps one live count with reorder points and alerts you before the shelf empties.",
+    "image": ["/blog/assets/images/stock-counted-on-paper-and-how-simple-inventory-fixes-it.jpg"],
+    "datePublished": "2026-11-29T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/stock-counted-on-paper-and-how-simple-inventory-fixes-it/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>November 29, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/stock-counted-on-paper-and-how-simple-inventory-fixes-it.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#the-paper-count-ritual">The paper-count ritual every stockroom knows</a></li><li><a href="#where-paper-counts-go-wrong">Where paper counts go wrong</a></li><li><a href="#one-live-count">One live count, not five versions of it</a></li><li><a href="#reorder-points-that-do-the-maths">Reorder points that do the maths for you</a></li><li><a href="#low-stock-alerts-before-the-stockout">Low-stock alerts that arrive before the stockout</a></li><li><a href="#from-counting-to-deciding">From counting stock to deciding what to buy</a></li><li><a href="#faq">Frequently asked questions</a></li><li class="toc-h3"><a href="#faq-how-many-items">How many items can StockFlow handle?</a></li><li class="toc-h3"><a href="#faq-reorder-point">How do I work out the reorder point for each item?</a></li><li class="toc-h3"><a href="#faq-multiple-locations">What if I sell from more than one place?</a></li><li class="toc-h3"><a href="#faq-switch-from-paper">Can I switch from paper without stopping the business?</a></li><li><a href="#talk-to-us">Talk to us about your stockroom</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>Most small businesses still run their stockroom on paper: a notebook by the shelf, a spreadsheet updated when someone remembers, a count done on Sunday that is already wrong by Monday. It works — until the day a customer asks for your best-selling item and the shelf is empty, while boxes of something unsold for months sit at the back. StockFlow replaces the notebook with one live count, a reorder point for every item, and an alert before the shelf empties.</p>
+
+<h2 id="the-paper-count-ritual">The paper-count ritual every stockroom knows</h2>
+<p>Stock counting on paper follows the same pattern in almost every small business. Someone walks the shelves with a clipboard, counts what they can see, and writes the numbers down. The sheet goes to the owner, who types the numbers into a spreadsheet — sometimes the same evening, sometimes two days later. Sales in between live somewhere else: a billing register, a WhatsApp order, a delivery note on the wall.</p>
+<p>For a shop with fifty items and one person selling, this can hold together for years — the owner carries the real stock picture in their head. But the moment a second person starts selling, or a second channel opens, the picture splits: two people can sell the same last unit, and a unit can leave the shelf without the notebook hearing about it.</p>
+
+<h2 id="where-paper-counts-go-wrong">Where paper counts go wrong</h2>
+<p>The first failure is timing. A weekly count means your records are a few days behind reality — and three-day-old numbers are little help when you are deciding whether to place an order today. The sheet says 40 units; the shelf holds 12. You do not reorder, and by Friday the product is gone.</p>
+<p>The second failure is arithmetic. Handwritten numbers get mistyped when copied into a spreadsheet, and one wrong digit is then copied into every report that follows. Studies of manual records have repeatedly found errors in the great majority of audited spreadsheets, with roughly one cell in a hundred wrong — several wrong numbers on every page.</p>
+<p>The third failure is the cost nobody sees. Research published in Harvard Business Review found that out-of-stock events cost retailers roughly 4% of annual sales — and a stockout loses more than one sale, because the customer buys elsewhere and often keeps buying elsewhere. Meanwhile stock you cannot see properly gets over-ordered "just in case", and holding stock typically costs 20% to 30% of its value every year. Paper counting charges you at both ends.</p>
+
+<h2 id="one-live-count">One live count, not five versions of it</h2>
+<p>StockFlow gives every item one record and one number. Every sale, every receipt from a supplier and every stock adjustment updates the same count the moment it happens. There is no notebook, spreadsheet and billing register to reconcile — the count on screen is the count on the shelf.</p>
+<p>The owner opens the dashboard in the morning and sees what is actually there. When stock arrives, it is received against a purchase order, so the count goes up by exactly what arrived. When a count does not match the shelf, the discrepancy is visible immediately, on that item, instead of surfacing weeks later as a mystery in the accounts.</p>
+
+<h2 id="reorder-points-that-do-the-maths">Reorder points that do the maths for you</h2>
+<p>A low-stock alert is only useful if it fires early enough. An alert at five units means nothing when your supplier takes two weeks to deliver and you sell three a day — you will run out nine days before the new stock arrives. StockFlow sets the alert at each item's reorder point instead: the stock level at which a new order must go out so the delivery lands before you run out.</p>
+<p>The maths uses numbers your business already has: average daily sales multiplied by the supplier's lead time, plus safety stock for the unexpected. Sell 4 boxes a day, wait 6 days for delivery, keep 3 days of buffer, and the reorder point is 36 boxes: (4 × 6) + (4 × 3). When stock falls to 36, the alert fires — with enough stock still on the shelf to cover the wait. Lead time is measured from your own purchase orders, not from what the supplier promises.</p>
+
+<h2 id="low-stock-alerts-before-the-stockout">Low-stock alerts that arrive before the stockout</h2>
+<p>When an item hits its reorder point, StockFlow raises a low-stock alert — on the dashboard and by notification — and lists it on a single low-stock report with the current quantity and the suggested order quantity. The owner sees the whole buying list in one place.</p>
+<p>Because the alert is tied to the live count, it cannot fire twice for the same shortfall: an item already on an open purchase order stays off the list until the delivery lands. And because the reorder point is calculated per item, a fast seller gets its warning weeks ahead while a slow mover does not cry wolf. Ordering becomes a routine: check the low-stock list, place the orders, move on.</p>
+
+<h2 id="from-counting-to-deciding">From counting stock to deciding what to buy</h2>
+<p>Once the count is live and the alerts are automatic, the stockroom stops being a place you count and becomes a place you decide. The same data shows which items move fast and which sit still, so the owner can stop reordering slow stock and put that cash into the lines that actually sell. Dead stock is visible instead of buried at the back of the shelf.</p>
+<p>None of this needs a warehouse team or an enterprise system. StockFlow is built for the small business that counts its stock by hand today: one count, one alert, one buying list. The notebook did its job when the business was small enough to hold in one person's head — when it outgrows that, the counting should be automatic.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="faq-how-many-items">How many items can StockFlow handle?</h3>
+<p>As many as your business stocks. A shop with fifty items and a distributor with five thousand use the same live count, the same reorder-point maths and the same low-stock list.</p>
+<h3 id="faq-reorder-point">How do I work out the reorder point for each item?</h3>
+<p>You do not have to. StockFlow calculates it from your own sales and supplier lead times: average daily sales multiplied by lead time, plus the safety stock you choose. You can still adjust any item by hand — a coming festival season, a supplier on holiday.</p>
+<h3 id="faq-multiple-locations">What if I sell from more than one place?</h3>
+<p>The count is shared across every channel. A sale at the shop, an order on the website and a wholesale delivery all draw from the same stock, so no two channels can sell the same last unit.</p>
+<h3 id="faq-switch-from-paper">Can I switch from paper without stopping the business?</h3>
+<p>Yes. Start with one opening count — a single stock-take — entered as the opening balance. From that day on, every sale and receipt updates the count automatically.</p>
+
+<h2 id="talk-to-us">Talk to us about your stockroom</h2>
+<p>If your stock still lives in a notebook, a spreadsheet and somebody's memory — and your best sellers still run out while slow stock piles up — the next stock-take does not have to be by hand. <a href="https://inraylabs.com/#contact">Talk to InRay Labs</a> and see how StockFlow keeps one live count, sets reorder points and alerts you before the shelf empties.</p>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Stock Counted on Paper, and How Simple Inventory with Low-Stock Alerts Fixes It",
+  "description": "Paper counts run most stockrooms — until a fast seller runs out. StockFlow keeps one live count with reorder points and alerts you before the shelf empties.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-11-29",
+  "mainEntityOfPage": "https://inraylabs.com/blog/stock-counted-on-paper-and-how-simple-inventory-fixes-it/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many items can StockFlow handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many as your business stocks. A shop with fifty items and a distributor with five thousand use the same live count, the same reorder-point maths and the same low-stock list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out the reorder point for each item?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do not have to. StockFlow calculates it from your own sales and supplier lead times: average daily sales multiplied by lead time, plus the safety stock you choose. You can still adjust any item by hand \u2014 a coming festival season, a supplier on holiday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I sell from more than one place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The count is shared across every channel. A sale at the shop, an order on the website and a wholesale delivery all draw from the same stock, so no two channels can sell the same last unit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch from paper without stopping the business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Start with one opening count \u2014 a single stock-take \u2014 entered as the opening balance. From that day on, every sale and receipt updates the count automatically."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/player-registration-chaos-and-how-online-registration-fixes-it/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">Player Registration Chaos, and How Online Registration with Payments and Team Management Fixes It</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-multi-warehouse-inventory-software-works.jpg" alt="How Multi-Warehouse Inventory Software Works: Stock Sync Across Locations" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-multi-warehouse-inventory-software-works/">How Multi-Warehouse Inventory Software Works: Stock Sync Across Locations</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does multi-warehouse inventory software work? One live stock record per product per location keeps every warehouse, store and sales channel in sync.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>October 26, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-warehouse-management-software-works.jpg" alt="How Warehouse Management Software Works: Bins, Barcodes and Pick Routes" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-warehouse-management-software-works/">How Warehouse Management Software Works: Bins, Barcodes and Pick Routes</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does warehouse management software work? Bin addresses, barcode scans, putaway rules and guided pick routes keep every item tracked from dock to door.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 10, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-last-mile-delivery-software-works.jpg" alt="How Last-Mile Delivery Software Works: Route Optimisation and Live Tracking" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-last-mile-delivery-software-works/">How Last-Mile Delivery Software Works: Route Optimisation and Live Tracking</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does last-mile delivery software work? Smart dispatch, route optimisation, live GPS tracking and proof of delivery make the final leg predictable.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>October 30, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
