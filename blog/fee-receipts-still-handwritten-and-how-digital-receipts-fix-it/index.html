@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It | inRay Labs Blog</title>
+  <meta name="description" content="Fee receipts still handwritten? Carbon copies, lost duplicates and month-end mismatches — instant digital receipts with UPI payment links fix it for schools.">
+  <link rel="canonical" href="https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It">
+  <meta property="og:description" content="Fee receipts still handwritten? Carbon copies, lost duplicates and month-end mismatches — instant digital receipts with UPI payment links fix it for schools.">
+  <meta property="og:url" content="https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/">
+  <meta property="og:image" content="/blog/assets/images/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it.jpg">
+  <meta property="article:published_time" content="2026-12-10T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It">
+  <meta name="twitter:description" content="Fee receipts still handwritten? Carbon copies, lost duplicates and month-end mismatches — instant digital receipts with UPI payment links fix it for schools.">
+  <meta name="twitter:image" content="/blog/assets/images/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It",
+    "description": "Fee receipts still handwritten? Carbon copies, lost duplicates and month-end mismatches — instant digital receipts with UPI payment links fix it for schools.",
+    "image": ["/blog/assets/images/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it.jpg"],
+    "datePublished": "2026-12-10T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 10, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#the-handwritten-receipt">The handwritten receipt: where the trouble starts</a></li><li><a href="#what-a-digital-receipt-is">What a digital receipt actually is</a></li><li><a href="#upi-payment-links">UPI payment links: the parent pays from the message</a></li><li><a href="#reminders-that-chase-themselves">Reminders that chase themselves</a></li><li><a href="#reconciliation">Reconciliation: the ledger writes itself</a></li><li><a href="#what-changes-for-the-school">What changes for the school</a></li><li><a href="#faqs">Frequently asked questions</a></li><li class="toc-h3"><a href="#faq-no-app">Can parents pay without downloading an app?</a></li><li class="toc-h3"><a href="#faq-cash-payments">What happens to cash payments at the counter?</a></li><li class="toc-h3"><a href="#faq-valid-for-audit">Are digital receipts valid for records and audits?</a></li><li class="toc-h3"><a href="#faq-paid-no-receipt">What if a parent pays but no receipt arrives?</a></li><li><a href="#build-with-inray-labs">Bring Connectedu to your school</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>A fee receipt should be the simplest document in a school. A parent pays, the school writes down what was paid, and both sides keep a copy. In practice it is one of the messiest: a carbon-copy receipt book, handwriting only the clerk can read, a duplicate that fades before the term ends, and a parent who calls the office three months later asking for proof of a payment nobody can find. In Connectedu, the moment a payment lands — by UPI, card, or cash at the counter — the receipt is generated, numbered, and sent to the parent's phone before they have put it back in their pocket. No book, no carbon paper, no lost copy.</p>
+
+<h2 id="the-handwritten-receipt">The handwritten receipt: where the trouble starts</h2>
+<p>Handwritten receipts fail in small ways that add up. The clerk writes the amount in figures and in words, copies the student's name and admission number from a register, tears out the top copy and files the duplicate. A mistake in one digit means the receipt and the ledger disagree, and the error is usually found at month-end, when the bank statement does not match the receipt book. A lost duplicate means a payment that cannot be proved — the parent says they paid, the school cannot find the record, and the argument is settled by memory rather than evidence.</p>
+<p>The deeper problem is that a paper receipt is a dead end. It holds one payment, in one book, in one office. It cannot tell the principal how much of this term's fees have been collected or which parents still owe. Those answers need someone to sit with the books and add them up by hand, so they arrive days late or not at all.</p>
+
+<h2 id="what-a-digital-receipt-is">What a digital receipt actually is</h2>
+<p>A digital receipt is not a scanned photo of a paper one. It is a record created by the payment itself. When a payment is confirmed, the system generates a receipt with the student's name, admission number, class, the fee heads paid — tuition, transport, exam, lab — the amount in figures and words, the payment mode, and the transaction reference. Each receipt gets a serial number from a series that never skips, so a missing number is visible at once and a forged receipt is easy to spot.</p>
+<p>The receipt is a PDF the parent can download, print, or keep on their phone, and the same record sits in the student's fee ledger. Cancelling or correcting a receipt needs an approval and leaves an audit trail: the old entry stays, and the correction is recorded as a new entry.</p>
+
+<h2 id="upi-payment-links">UPI payment links: the parent pays from the message</h2>
+<p>The receipt is only half the fix. The other half is how the parent pays in the first place. Connectedu sends each parent a payment link for the exact amount due, with the fee breakdown attached: tuition, transport, less any sibling discount or concession. The parent taps the link and pays in the UPI app they already use — Google Pay, PhonePe, Paytm — without downloading another app or creating an account. The amount is already filled in, so it cannot be typed wrong.</p>
+<p>The payment settles directly into the school's own bank account, and the moment the payment gateway confirms it, the receipt is generated and sent to the parent on WhatsApp. The parent never visits the office, never queues, and never has to ask whether the payment went through — the receipt is the answer.</p>
+
+<h2 id="reminders-that-chase-themselves">Reminders that chase themselves</h2>
+<p>Most late fees are not refusals; they are forgotten dates. Connectedu sends reminders on a schedule the school sets — a friendly message a few days before the due date, one on the day, and follow-ups after it — each carrying the same payment link. The reminders go only to parents who still owe, so families who have paid are never chased for a payment they already made. If a parent has agreed an extension with the office, the reminders stop for that family.</p>
+<p>Schools that move to automated reminders and one-tap payment typically see on-time collection rise by a third or more, because the friction was never the money — it was the trip to the office, the queue, and the forgotten date.</p>
+
+<h2 id="reconciliation">Reconciliation: the ledger writes itself</h2>
+<p>Every payment, whatever the channel, lands in one record. UPI, card, net banking, cash at the counter and cheques all post against the same student ledger, split by fee head and payment mode. The accountant sees the day's collection live — how much came in, through which channel, and what is still outstanding — instead of waiting for a month-end tally.</p>
+<p>Gateway money arrives in batches, usually after a short delay and net of charges, so the system matches each settlement to the payments inside it and flags any mismatch.</p>
+
+<h2 id="what-changes-for-the-school">What changes for the school</h2>
+<p>The visible change is the empty queue outside the office. The real change is that the fee office finally knows where it stands. The principal opens a dashboard and sees the collection rate for the term, the outstanding amount, and the list of families with dues — in real time, from any device. The accountant's month-end work shrinks from days of cross-checking bank statements against receipt books to a short review of a report that is already reconciled.</p>
+<p>And the parent's experience changes too. They get a message before the due date, pay in under a minute from their phone, and hold a receipt with the school's name on it before the payment screen has closed. When they need proof of payment later, it is in their phone, not in a drawer at the school.</p>
+
+<h2 id="faqs">Frequently asked questions</h2>
+<h3 id="faq-no-app">Can parents pay without downloading an app?</h3>
+<p>Yes. The payment link opens the UPI app the parent already uses, with the school's details and the exact amount filled in. There is nothing to install and no account to create.</p>
+<h3 id="faq-cash-payments">What happens to cash payments at the counter?</h3>
+<p>They are recorded in the same system as online payments. The clerk finds the student, the concessions and transport fee are already applied, and the receipt prints in seconds — with the same serial series and the same ledger entry as a UPI payment.</p>
+<h3 id="faq-valid-for-audit">Are digital receipts valid for records and audits?</h3>
+<p>Yes. Each receipt carries a gap-free serial number, the full fee breakdown, and the transaction reference, and corrections are recorded as new entries with an audit trail rather than overwriting the original. The full fee history stays in the parent's login and in the school's records.</p>
+<h3 id="faq-paid-no-receipt">What if a parent pays but no receipt arrives?</h3>
+<p>The system checks the payment status with the gateway and updates it automatically, so a debited payment that missed its receipt is caught and corrected without the parent having to call the office.</p>
+
+<h2 id="build-with-inray-labs">Bring Connectedu to your school</h2>
+<p>If your school still runs fee collection on receipt books and queues at the counter, Connectedu replaces it with digital receipts, UPI payment links, automatic reminders and a ledger that reconciles itself. <a href="https://inraylabs.com/#contact">Talk to us about Connectedu</a> and we will scope a system that fits how your school actually collects fees.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It",
+  "description": "Fee receipts still handwritten? Carbon copies, lost duplicates and month-end mismatches — instant digital receipts with UPI payment links fix it for schools.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-10",
+  "mainEntityOfPage": "https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can parents pay without downloading an app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The payment link opens the UPI app the parent already uses, with the school's details and the exact amount filled in. There is nothing to install and no account to create."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to cash payments at the counter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are recorded in the same system as online payments. The clerk finds the student, the concessions and transport fee are already applied, and the receipt prints in seconds \u2014 with the same serial series and the same ledger entry as a UPI payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are digital receipts valid for records and audits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each receipt carries a gap-free serial number, the full fee breakdown, and the transaction reference, and corrections are recorded as new entries with an audit trail rather than overwriting the original. The full fee history stays in the parent's login and in the school's records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a parent pays but no receipt arrives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The system checks the payment status with the gateway and updates it automatically, so a debited payment that missed its receipt is caught and corrected without the parent having to call the office."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/how-fitness-studio-software-works/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">How Fitness Studio Software Works: Class Bookings, Trainers and Memberships</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/why-schools-still-chase-fees-in-cash.jpg" alt="Why Schools Still Chase Fees in Cash — and How UPI Collection with Reminders and Receipts Fixes It" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/why-schools-still-chase-fees-in-cash/">Why Schools Still Chase Fees in Cash — and How UPI Collection with Reminders and Receipts Fixes It</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Why do schools still chase fees in cash? Queues, hand-written receipts and invisible defaulters — UPI collection, reminders and instant receipts fix it.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 20, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/from-paper-attendance-registers-to-instant-parent-alerts.jpg" alt="From Paper Attendance Registers to Instant Parent Alerts" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/from-paper-attendance-registers-to-instant-parent-alerts/">From Paper Attendance Registers to Instant Parent Alerts</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Paper registers are slow, silent and error-prone. Connectedu turns attendance into a one-minute job — and alerts parents the same morning their child is absent.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 24, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/where-is-the-school-bus.jpg" alt="Where Is the Bus? How Live GPS School Bus Tracking Answers Parents" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/where-is-the-school-bus/">Where Is the Bus? How Live GPS School Bus Tracking Answers Parents</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Where is the school bus? Live GPS tracking in Connectedu shows parents their child&#x27;s bus on a map, with ETAs, near-stop alerts and boarding confirmations.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 22, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
