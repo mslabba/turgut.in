@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://inraylabs.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How Ambulance Dispatch Software Works: Nearest Unit, Live ETAs and Hospital Alerts</title>
+      <link>https://inraylabs.com/blog/how-ambulance-dispatch-software-works/</link>
+      <guid>https://inraylabs.com/blog/how-ambulance-dispatch-software-works/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How does ambulance dispatch software work? CAD triages the call, sends the nearest suitable unit by live GPS, tracks its ETA, and alerts the hospital en route.</description>
+      <category>Product Insights</category>
+    </item>
+    <item>
       <title>Fee Receipts Still Handwritten — and How Instant Digital Receipts with UPI Payment Links Fix It</title>
       <link>https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/</link>
       <guid>https://inraylabs.com/blog/fee-receipts-still-handwritten-and-how-digital-receipts-fix-it/</guid>
