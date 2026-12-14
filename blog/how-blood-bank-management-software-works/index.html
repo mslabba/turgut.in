@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking | inRay Labs Blog</title>
+  <meta name="description" content="How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.">
+  <link rel="canonical" href="https://inraylabs.com/blog/how-blood-bank-management-software-works/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking">
+  <meta property="og:description" content="How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.">
+  <meta property="og:url" content="https://inraylabs.com/blog/how-blood-bank-management-software-works/">
+  <meta property="og:image" content="/blog/assets/images/how-blood-bank-management-software-works.jpg">
+  <meta property="article:published_time" content="2026-12-14T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking">
+  <meta name="twitter:description" content="How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.">
+  <meta name="twitter:image" content="/blog/assets/images/how-blood-bank-management-software-works.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking",
+    "description": "How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.",
+    "image": ["/blog/assets/images/how-blood-bank-management-software-works.jpg"],
+    "datePublished": "2026-12-14T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/how-blood-bank-management-software-works/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 14, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/how-blood-bank-management-software-works.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#why-blood-is-hard-to-manage">Why blood is hard to manage</a></li><li><a href="#donor-registration-and-screening">Donor registration and screening</a></li><li><a href="#collection-testing-and-quarantine">Collection, testing and quarantine</a></li><li><a href="#components-and-inventory">Components and live inventory</a></li><li><a href="#expiry-tracking-and-first-expiry-first-out">Expiry tracking and first-expiry-first-out</a></li><li><a href="#cross-matching-and-issue">Cross-matching and issue</a></li><li><a href="#reports-and-compliance">Reports and compliance</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#building-similar-systems">Building systems where traceability matters</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>Blood bank management software runs the full journey of a blood unit, from the donor who gives it to the patient who receives it. It registers and screens donors, labels every bag with a unique number, records the mandatory infection tests, splits whole blood into components, tracks stock by blood group and expiry date, and makes sure only a tested, compatible, unexpired unit can ever be issued. The whole point is traceability with hard stops: if a unit has not passed every check, the system refuses to release it.</p>
+
+<h2 id="why-blood-is-hard-to-manage">Why blood is hard to manage</h2>
+<p>Blood is not like other hospital stock. It cannot be manufactured or ordered from a supplier when shelves run low. Every unit comes from a volunteer, and every unit expires. Whole blood and red cells keep for about 35 days in a standard bag, or up to 42 days with an additive solution. Platelets last only around five days, and they must be kept at room temperature with gentle agitation, never in a fridge. Fresh frozen plasma, by contrast, can stay frozen for up to a year.</p>
+<p>That mix of short shelf lives, different storage temperatures and eight blood groups makes a paper register risky. A unit can expire at the back of a fridge while a newer one is used first, and a rare group can run out unnoticed until an emergency. Software holds all of it in one live picture: what you have, where it is, and how long it has left.</p>
+
+<h2 id="donor-registration-and-screening">Donor registration and screening</h2>
+<p>The chain starts with a person. Each donor is registered once, with a unique donor ID, contact details and blood group, so returning donors are found by mobile number instead of being typed in again. Their full history travels with the record: past donations, previous reactions, and any deferral, which is a temporary or permanent bar on donating.</p>
+<p>Before collection, staff record the screening checks — weight, haemoglobin, blood pressure and a health questionnaire — and the system enforces eligibility automatically. A donor who gave whole blood too recently, typically inside three months, is flagged before a needle goes near them. When a group runs low, the registry becomes a recall list of eligible donors to call or message.</p>
+
+<h2 id="collection-testing-and-quarantine">Collection, testing and quarantine</h2>
+<p>At collection, the bag gets a unique unit number and a barcode label. Every later step is recorded against that number, which is what makes the unit traceable for the rest of its life. The fresh unit goes into quarantine, a holding state where it cannot be issued to anyone.</p>
+<p>It stays locked there until two things are recorded against its number: the ABO and Rh(D) grouping, and the mandatory infection screening, including HIV, hepatitis B and C, syphilis and malaria. Only when every result is linked and clear does the unit enter available stock; a reactive unit goes to discard with the reason recorded. This hard stop is the system's most important behaviour: untested blood must be impossible to issue by mistake.</p>
+
+<h2 id="components-and-inventory">Components and live inventory</h2>
+<p>Most donations are not transfused as whole blood. The unit is separated into components — packed red cells, plasma, platelets and sometimes cryoprecipitate — so one donation can help several patients. The software records each component as its own item, calculates its expiry date from the shelf life for that component, and tracks the storage condition it needs: red cells refrigerated, platelets agitated at room temperature, plasma frozen.</p>
+<p>The stock screen shows live counts by group and component — available, reserved and still in testing — so staff see the real position before promising anything. Low-stock alerts fire while there is still time to organise a camp or call donors.</p>
+
+<h2 id="expiry-tracking-and-first-expiry-first-out">Expiry tracking and first-expiry-first-out</h2>
+<p>Expiry control is where software quietly saves the most blood. Because every unit carries its collection and expiry dates, the system can highlight units nearing expiry and issue the oldest suitable unit first — first-expiry, first-out. Platelets, with their five-day life, get the closest watching; a unit with a day left is pushed to the front of the queue instead of expiring unnoticed.</p>
+<p>The same dates help planning: surplus units nearing expiry can be offered to a neighbouring facility before they are wasted, and monthly wastage reports show how much expired or was discarded — the numbers needed to size camps sensibly.</p>
+
+<h2 id="cross-matching-and-issue">Cross-matching and issue</h2>
+<p>When a doctor orders blood for a patient, the lab cross-matches: the patient's sample is checked against the specific unit to confirm compatibility. The software records which units are cross-matched to which patient and reserves them for a limited window, so a reserved unit is not promised to two wards at once. Compatibility rules are enforced by the system, and an incompatible or expired unit cannot be issued even if someone scans it.</p>
+<p>At issue, the barcode is scanned, an issue slip prints, and the record closes the loop: donor, tests, component, cross-match, patient. If a reaction is reported, staff can trace from donor to patient, or patient back to donor, in seconds.</p>
+
+<h2 id="reports-and-compliance">Reports and compliance</h2>
+<p>Blood banks work under licence and inspection, so registers matter as much as stock. Donor, collection, testing, issue and discard registers are produced from data entered during the day, not copied into books at night, keeping figures consistent for auditors.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-long-can-blood-be-stored">How long can blood be stored before it expires?</h3>
+<p>It depends on the component. Red cells keep for about 35 days in a standard bag and up to 42 days with an additive solution. Platelets last around five days at room temperature. Fresh frozen plasma can be kept frozen for up to a year.</p>
+<h3 id="what-is-quarantine-in-a-blood-bank">What does quarantine mean in a blood bank?</h3>
+<p>A newly collected unit is held in quarantine and cannot be issued until its blood grouping and all mandatory infection screening results are recorded and clear. Software enforces this as a hard stop, so untested blood cannot reach a patient by mistake.</p>
+<h3 id="how-does-software-reduce-blood-wastage">How does the software reduce blood wastage?</h3>
+<p>Every unit carries an expiry date, so the system highlights units nearing expiry, issues the oldest suitable unit first, and warns when a group has more stock than it can use in time. That means fewer units expire on the shelf unused.</p>
+<h3 id="can-a-unit-be-traced-back-to-its-donor">Can a transfused unit be traced back to its donor?</h3>
+<p>Yes. Each bag carries a unique barcoded number from collection to issue, linking the donor, test results, components, cross-match and patient. Staff can trace in both directions in seconds if a reaction or a later donor result ever requires it.</p>
+
+<h2 id="building-similar-systems">Building systems where traceability matters</h2>
+<p>A blood bank is an extreme case of a common problem: stock that expires, rules that must never be broken, and records reconstructable years later. The same patterns — unique IDs, hard stops, expiry alerts, a full audit trail — apply to pharmacy stock, lab samples and food batches. If every item in your system has to be accounted for, <a href="https://inraylabs.com/#contact">talk to InRay Labs</a>.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking",
+  "description": "How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-14",
+  "mainEntityOfPage": "https://inraylabs.com/blog/how-blood-bank-management-software-works/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long can blood be stored before it expires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the component. Red cells keep for about 35 days in a standard bag and up to 42 days with an additive solution. Platelets last around five days at room temperature. Fresh frozen plasma can be kept frozen for up to a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does quarantine mean in a blood bank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A newly collected unit is held in quarantine and cannot be issued until its blood grouping and all mandatory infection screening results are recorded and clear. Software enforces this as a hard stop, so untested blood cannot reach a patient by mistake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the software reduce blood wastage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every unit carries an expiry date, so the system highlights units nearing expiry, issues the oldest suitable unit first, and warns when a group has more stock than it can use in time. That means fewer units expire on the shelf unused."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a transfused unit be traced back to its donor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each bag carries a unique barcoded number from collection to issue, linking the donor, test results, components, cross-match and patient. Staff can trace in both directions in seconds if a reaction or a later donor result ever requires it."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/event-registrations-on-google-forms-and-how-one-platform-fixes-it/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">Event Registrations on Google Forms, and How One Platform with Ticketing, Badges and Check-in Fixes It</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-hospital-inventory-software-works.jpg" alt="How Hospital Inventory Software Works: Tracking Medical Supplies Across Departments" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-hospital-inventory-software-works/">How Hospital Inventory Software Works: Tracking Medical Supplies Across Departments</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does hospital inventory software work? One live record tracks medical supplies across departments, with par levels, FEFO expiry control and barcode scans.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>October 28, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-diagnostic-lab-software-works.jpg" alt="How Diagnostic Lab Software Works: Sample Tracking, Reports and Billing" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-diagnostic-lab-software-works/">How Diagnostic Lab Software Works: Sample Tracking, Reports and Billing</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does diagnostic lab software work? Barcodes track every sample from collection to report, analysers send results straight in, and billing follows the order.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 7, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-ambulance-dispatch-software-works.jpg" alt="How Ambulance Dispatch Software Works: Nearest Unit, Live ETAs and Hospital Alerts" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-ambulance-dispatch-software-works/">How Ambulance Dispatch Software Works: Nearest Unit, Live ETAs and Hospital Alerts</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does ambulance dispatch software work? CAD triages the call, sends the nearest suitable unit by live GPS, tracks its ETA, and alerts the hospital en route.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 11, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
