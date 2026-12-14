@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Preparing Your Team for an AI Agent: A Practical Guide | InRay Labs</title>
+<meta content="An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch." name="description"/>
+<link href="https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/" rel="canonical"/>
+<!-- OpenGraph -->
+<meta content="article" property="og:type"/>
+<meta content="How to Get Your Team Ready to Work With an AI Agent" property="og:title"/>
+<meta content="An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch." property="og:description"/>
+<meta content="https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/" property="og:url"/>
+<meta content="https://inraylabs.com/blog/assets/images/how-to-get-your-team-ready-for-an-ai-agent.jpg" property="og:image"/>
+<meta content="2026-12-12T00:00:00.000Z" property="article:published_time"/>
+<meta content="AI &amp; Automation" property="article:section"/>
+<!-- Twitter -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="How to Get Your Team Ready to Work With an AI Agent" name="twitter:title"/>
+<meta content="An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch." name="twitter:description"/>
+<meta content="https://inraylabs.com/blog/assets/images/how-to-get-your-team-ready-for-an-ai-agent.jpg" name="twitter:image"/>
+<!-- Favicon -->
+<link href="https://inraylabs.com/images/turgut-logo.svg" rel="icon" type="image/svg+xml"/>
+<!-- Tailwind CSS & Google Fonts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Get Your Team Ready to Work With an AI Agent",
+  "description": "An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch.",
+  "image": [
+    "https://inraylabs.com/blog/assets/images/how-to-get-your-team-ready-for-an-ai-agent.jpg"
+  ],
+  "datePublished": "2026-12-12T00:00:00.000Z",
+  "author": {
+    "@type": "Organization",
+    "name": "InRay Labs Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "inRay Labs Blog",
+    "url": "https://inraylabs.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/"
+  }
+}
+</script>
+<!-- Blog-specific styles -->
+<link href="/blog/assets/css/blog-base.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+<nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+<a class="flex items-center gap-3 group" href="https://inraylabs.com">
+<img alt="InRay Labs Logo" class="w-8 h-8 object-contain" src="https://inraylabs.com/images/turgut-logo.svg"/>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+</a>
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+<a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+</div>
+<a class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all" href="https://inraylabs.com/#contact">
+      Book a Demo
+    </a>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+<a class="hover:text-primary underline transition-colors" href="https://inraylabs.com">Home</a>
+<span class="text-xs opacity-50">/</span>
+<a class="hover:text-primary underline transition-colors" href="/blog/">Blog</a>
+<span class="text-xs opacity-50">/</span>
+<a class="hover:text-primary underline transition-colors" href="/blog/category/ai-and-automation/">AI &amp; Automation</a>
+<span class="text-xs opacity-50">/</span>
+<span class="text-on-surface font-medium truncate max-w-xs">How to Get Your Team Ready to Work With an AI Agent</span>
+</div>
+<!-- Header -->
+<header class="mb-10 max-w-4xl">
+<span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">AI &amp; Automation</span>
+<h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">How to Get Your Team Ready to Work With an AI Agent</h1>
+<div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+<span class="font-semibold text-on-surface">By InRay Labs Team</span>
+<span>•</span>
+<span>December 12, 2026</span>
+<span>•</span>
+<span>3 min read</span>
+</div>
+</header>
+<div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+<img alt="Illustration of a small team at a table working alongside an AI agent." class="w-full max-h-[500px] object-cover" src="/blog/assets/images/how-to-get-your-team-ready-for-an-ai-agent.jpg"/>
+</div>
+<!-- Content & TOC Sidebar Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Sidebar TOC -->
+<aside class="lg:col-span-4 order-2 lg:order-1">
+<div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+<h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">toc</span>
+<span>Table of Contents</span>
+</h4>
+<nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+<div class="ice-toc-card">
+<div class="ice-toc-header">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+<line x1="8" x2="21" y1="6" y2="6"></line>
+<line x1="8" x2="21" y1="12" y2="12"></line>
+<line x1="8" x2="21" y1="18" y2="18"></line>
+<line x1="3" x2="3.01" y1="6" y2="6"></line>
+<line x1="3" x2="3.01" y1="12" y2="12"></line>
+<line x1="3" x2="3.01" y1="18" y2="18"></line>
+</svg>
+<span>Table of Contents</span>
+</div>
+<nav class="ice-toc-nav"><ul><li><a href="#why-does-team-readiness-matter">Why does team readiness matter?</a></li><li><a href="#what-should-you-tell-the-team-first">What should you tell the team first?</a></li><li><a href="#who-does-what-next-to-the-agent">Who does what next to the agent?</a></li><li><a href="#how-should-people-check-the-agents-work">How should people check the agent's work?</a></li><li><a href="#what-should-the-first-weeks-look-like">What should the first weeks look like?</a></li><li><a href="#what-mistakes-should-you-avoid">What mistakes should you avoid?</a></li><li><a href="#a-short-checklist">A short checklist</a></li><li><a href="#faq">FAQ</a></li><li><a href="#planning-an-agent">Planning an agent?</a></li></ul></nav>
+</div>
+</nav>
+</div>
+</aside>
+<!-- Main Article Body -->
+<article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+<p>An AI agent only helps if the people around it know what it does, what it does not do, and what to do when it is wrong. Tell your team early, give each person a clear role next to the agent, and review how it is going in the first few weeks.</p>
+<h2 id="why-does-team-readiness-matter">Why does team readiness matter?</h2>
+<p>A well-built agent can still fail in practice if staff ignore it, over-trust it, or are unsure who handles what. Most of this is a communication problem, not a technical one.</p>
+<h2 id="what-should-you-tell-the-team-first">What should you tell the team first?</h2>
+<ul>
+<li><strong>What the agent will do.</strong> Name the specific tasks, not "AI will help".</li>
+<li><strong>What it will not do.</strong> Say plainly which tasks stay with people.</li>
+<li><strong>Why you are doing it.</strong> For example, less repeated work, not fewer people, if that is true. Only say what you can stand behind.</li>
+<li><strong>When it starts</strong>, and who to ask with questions.</li>
+</ul>
+<h2 id="who-does-what-next-to-the-agent">Who does what next to the agent?</h2>
+<p>For each task the agent touches, write down:</p>
+<ol>
+<li>Who gives the agent its work, or where requests come from.</li>
+<li>Who checks or approves its output, if anyone.</li>
+<li>Who takes over when it hands off.</li>
+<li>Who owns fixing it when it is wrong.</li>
+</ol>
+<p>One named owner for the agent overall keeps problems from falling between teams.</p>
+<h2 id="how-should-people-check-the-agents-work">How should people check the agent's work?</h2>
+<p>Early on, ask people to look at the agent's output more closely than they eventually will. Give them a simple way to flag a wrong or odd answer, and make it quick: one click or one message, not a form.</p>
+<h2 id="what-should-the-first-weeks-look-like">What should the first weeks look like?</h2>
+<ul>
+<li>Start with one team or one workflow, not everyone at once.</li>
+<li>Hold a short check-in every week: what worked, what was wrong, what is confusing.</li>
+<li>Turn repeated complaints into fixes: a clearer instruction, better source data, or a task moved back to a person.</li>
+<li>Share the fixes, so staff see their feedback leads somewhere.</li>
+</ul>
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+<ul>
+<li>Launching without telling the people affected.</li>
+<li>Leaving it unclear who owns the agent.</li>
+<li>Treating every wrong answer as a reason to drop the project, or none as a reason to stop checking.</li>
+<li>Never revisiting the roles once the agent is running.</li>
+</ul>
+<h2 id="a-short-checklist">A short checklist</h2>
+<ul>
+<li>Tasks the agent does and does not do, written down</li>
+<li>A named owner for the agent</li>
+<li>Roles for input, checking, handoff and fixes</li>
+<li>A simple way to flag wrong output</li>
+<li>A weekly check-in for the first weeks</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<p><strong>Will an AI agent replace my team?</strong> That depends on your plans, so be honest with your team about what you intend. A good first step is giving the agent the repeated, low-risk tasks.</p>
+<p><strong>Do staff need training?</strong> Usually a short walkthrough: what it does, how to use it, how to flag problems.</p>
+<p><strong>Who should own the agent?</strong> One person or team close to the work it supports.</p>
+<p><strong>How long should we watch it closely?</strong> Until wrong answers are rare and understood. Set a review date at the start.</p>
+<h2 id="planning-an-agent">Planning an agent?</h2>
+<p>If you want help planning how an agent fits your team, <a href="https://calendly.com/mslabba-turgut/30min">book a 30-min call</a> or email <a href="mailto:hello@inraylabs.com">hello@inraylabs.com</a>.</p>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Get Your Team Ready to Work With an AI Agent",
+  "description": "An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch.",
+  "author": {
+    "@type": "Organization",
+    "name": "InRay Labs Team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-12",
+  "image": "https://inraylabs.com/blog/assets/images/how-to-get-your-team-ready-for-an-ai-agent.jpg",
+  "mainEntityOfPage": "https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will an AI agent replace my team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on your plans, so be honest with your team about what you intend. A good first step is giving the agent the repeated, low-risk tasks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do staff need training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually a short walkthrough: what it does, how to use it, how to flag problems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should own the agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One person or team close to the work it supports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should we watch it closely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Until wrong answers are rare and understood. Set a review date at the start."
+      }
+    }
+  ]
+}</script>
+<div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+<span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+<a class="ice-tag-pill" href="/blog/tag/ai/">#AI</a> <a class="ice-tag-pill" href="/blog/tag/automation/">#Automation</a> <a class="ice-tag-pill" href="/blog/tag/ai-agents/">#AI Agents</a> <a class="ice-tag-pill" href="/blog/tag/inray-labs/">#InRay Labs</a>
+</div>
+<!-- Prev / Next Navigation -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+<a class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group" href="/blog/what-to-do-when-an-ai-agent-gets-it-wrong/">
+<span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+<span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">What Should an AI Agent Do When It Gets It Wrong? Planning for Mistakes</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Related Posts -->
+<section class="mt-20 pt-12 border-t border-outline-variant/30">
+<h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+<img alt="How I Run My Day With a Team of Grok Bots" class="w-full h-48 object-cover" loading="lazy" src="/blog/assets/images/how-i-run-my-day-with-grok-bots.jpg"/>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">AI &amp; Automation</span>
+<h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+<a href="/blog/how-i-run-my-day-with-a-team-of-grok-bots/">How I Run My Day With a Team of Grok Bots</a>
+</h3>
+<p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">I run a team of Grok Bots for content, Slack/Jira/Gmail PA work, ConnectEdu campaigns, 24/7 leads, video review, and a scrum-style status group — and I’m still experimenting.</p>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+<span class="font-medium">Muhammed Shihabudeen Labba</span>
+<span>•</span>
+<span>Sep 23, 2026</span>
+<span>•</span>
+<span>6 min read</span>
+</div>
+</div>
+</article>
+<article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+<img alt="We Put an AI Voice Agent to Work: Automating ConnectEdu School Outreach" class="w-full h-48 object-cover" loading="lazy" src="/blog/assets/images/ai-voice-agent-connectedu.jpg"/>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">AI &amp; Automation</span>
+<h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+<a href="/blog/we-put-an-ai-voice-agent-to-work-automating-connectedu-school-outreach/">We Put an AI Voice Agent to Work: Automating ConnectEdu School Outreach</a>
+</h3>
+<p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">A real-world inRay Labs experiment using xAI's Voice Agent Builder to automate initial school outreach calls and lead qualification for ConnectEdu.</p>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+<span class="font-medium">inRay Labs AI Team</span>
+<span>•</span>
+<span>Aug 21, 2026</span>
+<span>•</span>
+<span>4 min read</span>
+</div>
+</div>
+</article>
+<article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+<img alt="Hermes Agent: The Autonomous AI Colleague and Its Real-World Use Cases" class="w-full h-48 object-cover" loading="lazy" src="/blog/assets/images/hermes-agent.jpg"/>
+<div class="p-6 flex flex-col flex-grow">
+<span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">AI &amp; Automation</span>
+<h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+<a href="/blog/hermes-agent-use-cases-autonomous-ai/">Hermes Agent: The Autonomous AI Colleague and Its Real-World Use Cases</a>
+</h3>
+<p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">An in-depth exploration of Hermes Agent by Nous Research—its persistent memory, self-learning skill loop, multi-platform integrations, and game-changing enterprise use cases.</p>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+<span class="font-medium">inRay Labs AI Team</span>
+<span>•</span>
+<span>Aug 14, 2026</span>
+<span>•</span>
+<span>5 min read</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+<div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<img alt="InRay Labs Logo" class="w-8 h-8 object-contain" src="https://inraylabs.com/images/turgut-logo.svg"/>
+<span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture &amp; AI Innovations</p>
+<div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+<p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+<p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+</div>
+</div>
+<div class="space-y-4">
+<h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+<ul class="space-y-3">
+<li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI &amp; Automation</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal &amp; Contact</h6>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms &amp; Conditions</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+<p class="text-on-surface-variant text-body-md">© 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+<div class="flex gap-6 text-body-md">
+<a class="text-on-surface-variant hover:text-primary" href="https://inraylabs.com/privacy-policy">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary" href="https://inraylabs.com/terms-and-conditions">Terms</a>
+<a class="text-on-surface-variant hover:text-primary" href="https://inraylabs.com/cookie-policy">Cookies</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

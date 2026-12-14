@@ -1,5 +1,89 @@
 [
   {
+    "title": "How to Get Your Team Ready to Work With an AI Agent",
+    "slug": "how-to-get-your-team-ready-for-an-ai-agent",
+    "description": "An AI agent only helps if people use it well. How to explain it to your team, set who does what, and handle the first weeks after launch.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/",
+    "date": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "title": "What Should an AI Agent Do When It Gets It Wrong? Planning for Mistakes",
+    "slug": "what-to-do-when-an-ai-agent-gets-it-wrong",
+    "description": "Every AI agent will sometimes be wrong or unsure. How to plan for it: fallbacks, handoff to a person, undoing actions, and learning from each mistake.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/what-to-do-when-an-ai-agent-gets-it-wrong/",
+    "date": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "title": "How to Write Instructions for an AI Agent: Rules, Limits and When to Stop",
+    "slug": "how-to-write-ai-agent-instructions",
+    "description": "The instructions you give an AI agent decide what it does on every task. What to include, how specific to be, and what it should do when it is unsure.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/how-to-write-ai-agent-instructions/",
+    "date": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "title": "How to Run an AI Agent Pilot: Scope, Success Bar and a Scale-or-Stop Decision",
+    "slug": "how-to-run-an-ai-agent-pilot",
+    "description": "A pilot tells you whether an AI agent earns its place before you commit. Here is how to scope one, set the bar, and decide to scale or stop.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/how-to-run-an-ai-agent-pilot/",
+    "date": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "title": "Prompt Injection: What It Is and How to Limit the Damage in an AI Agent",
+    "slug": "prompt-injection-ai-agents-business",
+    "description": "Prompt injection is when text an AI agent reads tries to give it new orders. Here is what it means for business agents and how to limit the damage.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/prompt-injection-ai-agents-business/",
+    "date": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "title": "Which Workflow Should You Give an AI Agent First?",
+    "slug": "which-workflow-to-automate-first-ai-agent",
+    "description": "Not sure where to start with an AI agent? A simple way to pick the first workflow: frequent, bounded, checkable and low-risk.",
+    "category": "AI & Automation",
+    "tags": [
+      "AI",
+      "Automation",
+      "AI Agents",
+      "InRay Labs"
+    ],
+    "url": "https://inraylabs.com/blog/which-workflow-to-automate-first-ai-agent/",
+    "date": "2026-12-01T00:00:00.000Z"
+  },
+  {
     "title": "What Can an AI Agent Actually Do? Tools, Actions and Limits",
     "slug": "what-can-an-ai-agent-do",
     "description": "An AI agent can use connected tools to complete tasks. Learn about actions, permissions and human approval.",
