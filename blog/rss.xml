@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://inraylabs.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Google's Gemini Agent Rolls Out in Workspace: Team Agents With Their Own Accounts</title>
+      <link>https://inraylabs.com/blog/google-gemini-agent-in-workspace-team-agents-with-their-own-accounts/</link>
+      <guid>https://inraylabs.com/blog/google-gemini-agent-in-workspace-team-agents-with-their-own-accounts/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Google's Gemini agent rolls out in Workspace with team minis that get their own accounts. Why agent identity, permissions and approval gates matter most.</description>
+      <category>SaaS Architecture</category>
+    </item>
+    <item>
       <title>How to Get Your Team Ready to Work With an AI Agent</title>
       <link>https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/</link>
       <guid>https://inraylabs.com/blog/how-to-get-your-team-ready-for-an-ai-agent/</guid>
