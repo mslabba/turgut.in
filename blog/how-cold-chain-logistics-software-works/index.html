@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control | inRay Labs Blog</title>
+  <meta name="description" content="How does cold chain logistics software work? Sensors, live temperature monitoring, smart alerts and spoilage control keep food and medicine safe in transit.">
+  <link rel="canonical" href="https://inraylabs.com/blog/how-cold-chain-logistics-software-works/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control">
+  <meta property="og:description" content="How does cold chain logistics software work? Sensors, live temperature monitoring, smart alerts and spoilage control keep food and medicine safe in transit.">
+  <meta property="og:url" content="https://inraylabs.com/blog/how-cold-chain-logistics-software-works/">
+  <meta property="og:image" content="/blog/assets/images/how-cold-chain-logistics-software-works.jpg">
+  <meta property="article:published_time" content="2026-12-17T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control">
+  <meta name="twitter:description" content="How does cold chain logistics software work? Sensors, live temperature monitoring, smart alerts and spoilage control keep food and medicine safe in transit.">
+  <meta name="twitter:image" content="/blog/assets/images/how-cold-chain-logistics-software-works.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control",
+    "description": "How does cold chain logistics software work? Sensors, live temperature monitoring, smart alerts and spoilage control keep food and medicine safe in transit.",
+    "image": ["/blog/assets/images/how-cold-chain-logistics-software-works.jpg"],
+    "datePublished": "2026-12-17T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/how-cold-chain-logistics-software-works/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 17, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/how-cold-chain-logistics-software-works.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#why-the-cold-chain-breaks">Why the cold chain breaks</a></li><li><a href="#sensors-and-gateways">Sensors and gateways: where the readings come from</a></li><li><a href="#store-and-forward">Store and forward: no gaps when the signal drops</a></li><li><a href="#thresholds-and-smart-alerts">Thresholds and smart alerts: warn early, panic rarely</a></li><li><a href="#the-live-dashboard">The live dashboard: every load on one screen</a></li><li><a href="#proof-at-delivery">Proof at delivery: the handover report</a></li><li><a href="#what-good-cold-chain-software-gets-right">What good cold chain software gets right</a></li><li><a href="#faqs">Frequently asked questions</a></li><li class="toc-h3"><a href="#faq-what-is-cold-chain-software">What is cold chain logistics software?</a></li><li class="toc-h3"><a href="#faq-how-often-readings">How often should temperature be recorded?</a></li><li class="toc-h3"><a href="#faq-no-signal">What happens when a truck loses mobile signal?</a></li><li class="toc-h3"><a href="#faq-worth-it-small">Is it worth it for a small fleet or cold store?</a></li><li><a href="#build-with-inray-labs">Build your cold chain monitoring system with InRay Labs</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>Cold chain logistics software is the system that proves a temperature-sensitive load stayed cold from the moment it was packed to the moment it was delivered. Sensors in cold rooms and refrigerated trucks record the temperature every few minutes, a cloud platform compares each reading with the safe range for those goods, and the moment the temperature drifts the right person gets an alert — while there is still time to save the load.</p>
+
+<h2 id="why-the-cold-chain-breaks">Why the cold chain breaks</h2>
+<p>A cold chain is only as strong as its warmest hour. Frozen food, dairy, meat, seafood, vaccines and many medicines each have a safe temperature band — frozen goods around minus 18 degrees Celsius, chilled food and most vaccines between 2 and 8 degrees. Outside that band, quality falls fast and safety can follow. The breaks rarely happen inside a well-run cold room. They happen in between: a truck parked in the sun with the refrigeration unit off, a door left open during a long unloading, a compressor that fails at 2 a.m., or a consignment waiting on a hot dock while paperwork is sorted. A paper log filled in twice a day records none of this — cold chain software replaces that guesswork with a continuous, timestamped record.</p>
+
+<h2 id="sensors-and-gateways">Sensors and gateways: where the readings come from</h2>
+<p>Everything starts with sensors. Wireless probes sit inside cold rooms, freezers, display chillers and the cargo area of refrigerated trucks, measuring temperature and often humidity, door open or closed, and whether the refrigeration unit has power. In a building, the probes send readings over Wi-Fi or a low-power radio link to a gateway. In a truck, a telematics unit in the cab collects the readings and adds the vehicle's GPS position, speed and ignition status, then sends everything over the mobile network. Readings go out every one to five minutes, each stamped with the time it was taken on the device, so late data still lands at the right moment in the record.</p>
+
+<h2 id="store-and-forward">Store and forward: no gaps when the signal drops</h2>
+<p>Trucks drive through tunnels, rural stretches and basement loading bays where there is no mobile signal. Good cold chain software treats that as normal, not as an error. The gateway writes every reading to its own storage first and only marks it sent when the server confirms receipt. When the signal returns, the backlog uploads in order and the server drops any duplicates. The result is a complete, honest history even after hours offline: a stretch with no data shows as a gap, never quietly filled in.</p>
+
+<h2 id="thresholds-and-smart-alerts">Thresholds and smart alerts: warn early, panic rarely</h2>
+<p>The rules engine is where monitoring turns into spoilage control. Each product type carries its own safe range, set from the manufacturer's guidance, and the software compares every reading against it. Two design choices decide whether alerts help or get ignored. The first is duration: a brief spike when a door opens for unloading is normal, so an alert usually fires only after the temperature stays out of range for ten to fifteen minutes. The second is escalation. A warning goes first to the person who can act — the driver on the road, the shift supervisor in the warehouse — by app notification, SMS or WhatsApp. If nobody acknowledges it within a set time, it climbs to the dispatcher, then the operations manager. Better systems also watch the rate of rise: a load climbing steadily towards its limit triggers an early warning before it crosses, giving the driver time to check the refrigeration unit, the door seals or a fuse while the goods are still safe.</p>
+
+<h2 id="the-live-dashboard">The live dashboard: every load on one screen</h2>
+<p>For the operations team, all of this lands on one dashboard. Each cold room, truck and container shows its current temperature, the goods inside, the allowed range and whether it is drifting. A supervisor can scan every load in seconds instead of phoning drivers one by one. Clicking into a shipment shows the full temperature curve, door openings, stops and actions recorded. An unplanned stop with a long door opening stands out at once.</p>
+
+<h2 id="proof-at-delivery">Proof at delivery: the handover report</h2>
+<p>When the truck arrives, the software closes the shipment record and produces a handover report: minimum, maximum and average temperature, total time out of range, where each excursion happened, and every alert with the action taken. That report settles most arguments: if a buyer claims the goods arrived warm, the record shows exactly what happened. For food and pharmaceutical shipments, this audit-ready history is also what regulations and customer audits increasingly demand.</p>
+
+<h2 id="what-good-cold-chain-software-gets-right">What good cold chain software gets right</h2>
+<p>The technology is the easy part; the details decide whether it works. Sensors must be calibrated against a reference thermometer on a schedule, or the numbers drift and nobody trusts them. Alert thresholds must be tuned per product and per route, or the team drowns in false alarms and starts ignoring real ones. Every alert needs a named owner and an escalation chain, because an alert sent to someone asleep or on leave saves nothing. And the record must be impossible to quietly edit — readings, alerts and corrective actions stored as an unbroken history. Get those right and spoilage becomes a small, early, fixable problem — a door seal, a fuse, a reminder to keep the unit running.</p>
+
+<h2 id="faqs">Frequently asked questions</h2>
+<h3 id="faq-what-is-cold-chain-software">What is cold chain logistics software?</h3>
+<p>It is software that monitors temperature-sensitive goods across storage and transport. Sensors in cold rooms and refrigerated trucks send readings to a cloud platform, which alerts the right person when a load leaves its safe range and keeps a complete record for delivery proof and audits.</p>
+<h3 id="faq-how-often-readings">How often should temperature be recorded?</h3>
+<p>Every one to five minutes is typical for trucks and cold rooms. That is frequent enough to catch a warming load early and to show exactly how long it stayed out of range, without draining sensor batteries or data plans.</p>
+<h3 id="faq-no-signal">What happens when a truck loses mobile signal?</h3>
+<p>The gateway stores readings on the device and uploads them when the signal returns, a pattern called store and forward. Device-side timestamps keep the history accurate, and any genuine gap is shown as a gap rather than filled in.</p>
+<h3 id="faq-worth-it-small">Is it worth it for a small fleet or cold store?</h3>
+<p>Usually yes. One rejected consignment of seafood, dairy or medicine can cost more than a year of monitoring for a small operation. Start with the highest-value loads and the routes with the most complaints, then expand once the alerts are tuned.</p>
+
+<h2 id="build-with-inray-labs">Build your cold chain monitoring system with InRay Labs</h2>
+<p>At InRay Labs we build logistics and operations software — live tracking, alerting, dashboards and audit-ready reporting — for businesses that cannot afford silent failures. If your cold chain still runs on paper logs and phone calls, <a href="https://inraylabs.com/#contact">talk to us</a> about a monitoring system that warns you while the load can still be saved.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Cold Chain Logistics Software Works: Temperature Monitoring, Alerts and Spoilage Control",
+  "description": "How does cold chain logistics software work? Sensors, live temperature monitoring, smart alerts and spoilage control keep food and medicine safe in transit.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-17",
+  "mainEntityOfPage": "https://inraylabs.com/blog/how-cold-chain-logistics-software-works/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is cold chain logistics software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is software that monitors temperature-sensitive goods across storage and transport. Sensors in cold rooms and refrigerated trucks send readings to a cloud platform, which alerts the right person when a load leaves its safe range and keeps a complete record for delivery proof and audits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should temperature be recorded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every one to five minutes is typical for trucks and cold rooms. That is frequent enough to catch a warming load early and to show exactly how long it stayed out of range, without draining sensor batteries or data plans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a truck loses mobile signal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The gateway stores readings on the device and uploads them when the signal returns, a pattern called store and forward. Device-side timestamps keep the history accurate, and any genuine gap is shown as a gap rather than filled in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it worth it for a small fleet or cold store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes. One rejected consignment of seafood, dairy or medicine can cost more than a year of monitoring for a small operation. Start with the highest-value loads and the routes with the most complaints, then expand once the alerts are tuned."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/auction-results-on-whatsapp-and-how-live-leaderboards-fix-it/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">Auction Results Announced on WhatsApp Groups, and How Live Leaderboards With Instant Results Fix It</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-warehouse-management-software-works.jpg" alt="How Warehouse Management Software Works: Bins, Barcodes and Pick Routes" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-warehouse-management-software-works/">How Warehouse Management Software Works: Bins, Barcodes and Pick Routes</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does warehouse management software work? Bin addresses, barcode scans, putaway rules and guided pick routes keep every item tracked from dock to door.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 10, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-multi-warehouse-inventory-software-works.jpg" alt="How Multi-Warehouse Inventory Software Works: Stock Sync Across Locations" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-multi-warehouse-inventory-software-works/">How Multi-Warehouse Inventory Software Works: Stock Sync Across Locations</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does multi-warehouse inventory software work? One live stock record per product per location keeps every warehouse, store and sales channel in sync.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>October 26, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-blood-bank-management-software-works.jpg" alt="How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-blood-bank-management-software-works/">How Blood Bank Management Software Works: Donors, Inventory and Expiry Tracking</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does blood bank management software work? Donor screening, mandatory testing, component inventory, expiry tracking and cross-matched issue, explained.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 14, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
