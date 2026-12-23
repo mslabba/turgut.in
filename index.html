@@ -140,6 +140,36 @@
                 scroll-behavior: auto !important;
             }
         }
+
+        /* Homepage hook fixes (Dec 2026): who-line, proof strip, routing cards, sticky mobile bar */
+        .hook-hero { padding-bottom: 3rem; }
+        @media (min-width: 768px) { .hook-hero { padding-bottom: 4rem; } }
+        .hook-who { font-size: 1rem; font-weight: 600; color: #0f172a; line-height: 1.6; }
+        .hook-who .hook-accent { color: #0038FF; }
+        .hook-proof { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.25rem; }
+        .hook-proof li { display: inline-flex; align-items: center; gap: 0.375rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 0.375rem 0.75rem; font-size: 0.8125rem; font-weight: 500; color: #334155; }
+        .hook-proof .material-symbols-outlined { font-size: 16px; color: #0038FF; }
+        .hook-cards { padding: 0 0 4rem; }
+        .hook-cards h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; margin-bottom: 1.25rem; }
+        .hook-card-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 768px) { .hook-card-grid { grid-template-columns: repeat(3, 1fr); } }
+        .hook-card { display: flex; flex-direction: column; gap: 0.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease; }
+        .hook-card:hover, .hook-card:focus-visible { border-color: rgba(0, 56, 255, 0.4); box-shadow: 0 10px 25px -5px rgba(0, 56, 255, 0.12); transform: translateY(-2px); }
+        .hook-card-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: rgba(0, 56, 255, 0.08); color: #0038FF; display: flex; align-items: center; justify-content: center; }
+        .hook-card-icon .material-symbols-outlined { font-size: 26px; }
+        .hook-card-problem { font-size: 1.125rem; font-weight: 700; color: #0f172a; line-height: 1.4; }
+        .hook-card-solution { font-size: 0.9375rem; color: #475569; line-height: 1.6; flex-grow: 1; }
+        .hook-card-cta { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.9375rem; font-weight: 700; color: #0038FF; padding-top: 0.25rem; }
+        .hook-card-cta .material-symbols-outlined { font-size: 18px; }
+        .hook-bar { display: none; }
+        @media (max-width: 767px) {
+            body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+            .hook-bar { display: flex; gap: 0.75rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid #e2e8f0; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); }
+            .hook-bar a, .hook-bar button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; border-radius: 0.75rem; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none; }
+            .hook-bar .hook-bar-wa { background: #25D366; color: #ffffff; }
+            .hook-bar .hook-bar-demo { background: #0038FF; color: #ffffff; }
+            .hook-bar .material-symbols-outlined { font-size: 20px; }
+        }
     </style>
 </head>
 
@@ -208,7 +238,7 @@
 
     <main id="main-content">
         <!-- Hero Section -->
-        <section class="relative pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden px-margin-mobile md:px-margin-desktop">
+        <section class="hook-hero relative pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden px-margin-mobile md:px-margin-desktop">
             <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                 <div class="space-y-8">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0038FF]/10 text-[#0038FF] text-xs font-semibold uppercase tracking-wider">
@@ -221,6 +251,12 @@
                     <p class="text-lg text-slate-600 max-w-xl leading-relaxed">
                         InRay Labs is a software product studio engineering autonomous AI agent workflows, custom multi-tenant SaaS platforms, and enterprise cloud software built to scale.
                     </p>
+                    <p class="hook-who">We build software for <span class="hook-accent">schools, sports leagues and event organisers</span> — and for teams who need a product built properly, end to end.</p>
+                    <ul class="hook-proof" aria-label="Why teams choose InRay Labs">
+                        <li><span aria-hidden="true" class="material-symbols-outlined">check_circle</span>15+ years industry experience</li>
+                        <li><span aria-hidden="true" class="material-symbols-outlined">check_circle</span>5+ flagship SaaS products</li>
+                        <li><span aria-hidden="true" class="material-symbols-outlined">check_circle</span>Connectedu, PowerAuction &amp; Cochin Events live</li>
+                    </ul>
                     <div class="flex flex-wrap gap-4 pt-2">
                         <a href="#products" class="brand-btn-primary px-7 py-3.5 rounded-xl font-semibold text-base shadow-lg flex items-center justify-center gap-2">
                             Explore Products &amp; Solutions
@@ -241,6 +277,33 @@
                                 src="images/screen.png" width="600" height="600">
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Routing Cards: start with your problem -->
+        <section class="hook-cards px-margin-mobile md:px-margin-desktop" aria-label="Our products by problem">
+            <div class="max-w-container-max mx-auto">
+                <h2>Start with <span class="brand-gradient-text">your problem</span></h2>
+                <div class="hook-card-grid">
+                    <a class="hook-card" href="/products/connectedu">
+                        <span class="hook-card-icon"><span aria-hidden="true" class="material-symbols-outlined">school</span></span>
+                        <span class="hook-card-problem">Parents calling the office all day?</span>
+                        <span class="hook-card-solution">Connectedu puts notices, attendance, fees and bus updates in one parent app, so the office phone goes quiet.</span>
+                        <span class="hook-card-cta">See Connectedu <span aria-hidden="true" class="material-symbols-outlined">east</span></span>
+                    </a>
+                    <a class="hook-card" href="/products/powerauction">
+                        <span class="hook-card-icon"><span aria-hidden="true" class="material-symbols-outlined">gavel</span></span>
+                        <span class="hook-card-problem">Running your player auction on paper and WhatsApp?</span>
+                        <span class="hook-card-solution">PowerAuction runs live bidding with every team purse tracked in real time — no spreadsheet, no disputes.</span>
+                        <span class="hook-card-cta">See PowerAuction <span aria-hidden="true" class="material-symbols-outlined">east</span></span>
+                    </a>
+                    <a class="hook-card" href="/products/cochinevents">
+                        <span class="hook-card-icon"><span aria-hidden="true" class="material-symbols-outlined">confirmation_number</span></span>
+                        <span class="hook-card-problem">Event registrations scattered across forms and spreadsheets?</span>
+                        <span class="hook-card-solution">Cochin Events handles registration, ticketing and QR gate check-in in one place, from sign-up to entry.</span>
+                        <span class="hook-card-cta">See Cochin Events <span aria-hidden="true" class="material-symbols-outlined">east</span></span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -844,6 +907,16 @@
         </div>
     </footer>
 
+    <!-- Sticky mobile action bar -->
+    <div class="hook-bar" role="region" aria-label="Quick actions">
+        <a class="hook-bar-wa" href="https://wa.me/919961702294?text=Hi%20InRay%20Labs%2C%20I%20want%20a%20demo" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true" class="material-symbols-outlined">chat</span>WhatsApp us
+        </a>
+        <button id="sticky-book-demo-btn" class="hook-bar-demo" type="button">
+            <span aria-hidden="true" class="material-symbols-outlined">calendar_month</span>Book a demo
+        </button>
+    </div>
+
     <!-- JavaScript Handlers -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1011,7 +1084,7 @@
             }
 
             // Calendly Popup trigger buttons
-            const calendlyButtons = document.querySelectorAll('#book-a-demo-btn, #mobile-book-demo-btn, #schedule-consultation-btn');
+            const calendlyButtons = document.querySelectorAll('#book-a-demo-btn, #mobile-book-demo-btn, #schedule-consultation-btn, #sticky-book-demo-btn');
             function openCalendly() {
                 const url = 'https://calendly.com/admin-inraylabs/30min';
                 if (typeof Calendly !== 'undefined') {
