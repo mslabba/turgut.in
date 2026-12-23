@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory | inRay Labs Blog</title>
+  <meta name="description" content="How optical store software works: prescriptions entered once, frame stock by variant, lens pricing, lab tracking and recalls in one live job record daily.">
+  <link rel="canonical" href="https://inraylabs.com/blog/how-optical-store-software-works/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory">
+  <meta property="og:description" content="How optical store software works: prescriptions entered once, frame stock by variant, lens pricing, lab tracking and recalls in one live job record daily.">
+  <meta property="og:url" content="https://inraylabs.com/blog/how-optical-store-software-works/">
+  <meta property="og:image" content="/blog/assets/images/how-optical-store-software-works.jpg">
+  <meta property="article:published_time" content="2026-12-23T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory">
+  <meta name="twitter:description" content="How optical store software works: prescriptions entered once, frame stock by variant, lens pricing, lab tracking and recalls in one live job record daily.">
+  <meta name="twitter:image" content="/blog/assets/images/how-optical-store-software-works.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory",
+    "description": "How optical store software works: prescriptions entered once, frame stock by variant, lens pricing, lab tracking and recalls in one live job record daily.",
+    "image": ["/blog/assets/images/how-optical-store-software-works.jpg"],
+    "datePublished": "2026-12-23T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/how-optical-store-software-works/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 23, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/how-optical-store-software-works.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#why-optical-retail-is-not-normal-retail">Why optical retail is not normal retail</a></li><li><a href="#the-prescription-record">The prescription record: entered once, kept for years</a></li><li><a href="#frame-inventory-by-variant">Frame inventory: counted by variant, not by model</a></li><li><a href="#lens-catalogue-and-pricing">The lens catalogue: where pricing gets complicated</a></li><li><a href="#lab-orders-and-job-tracking">Lab orders: following every pair to collection</a></li><li><a href="#contact-lenses-recalls-and-aftercare">Contact lenses, recalls, and aftercare</a></li><li><a href="#what-to-look-for">What to look for in optical store software</a></li><li><a href="#faq">Frequently asked questions</a></li><li class="toc-h3"><a href="#faq-prescription-fields">What prescription details does optical software store?</a></li><li class="toc-h3"><a href="#faq-lab-tracking">How does the software track lens orders sent to a lab?</a></li><li class="toc-h3"><a href="#faq-frame-stock">Why is frame inventory tracked by variant?</a></li><li class="toc-h3"><a href="#faq-stock-vs-lab">Can some glasses really be ready the same day?</a></li><li><a href="#talk-to-us">Building software for a store like this?</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>Optical store software works by keeping one job record for every pair of glasses: the customer's prescription, the frame they chose, the lenses ordered for each eye, the lab status, and the balance still to pay. Instead of copying figures from a test card to an envelope to a lab slip, staff enter each number once, and the system carries it through billing, lens ordering, fitting, and collection. That record stops the two classic mistakes: a lens made to the wrong power, and a frame sold twice.</p>
+
+<h2 id="why-optical-retail-is-not-normal-retail">Why optical retail is not normal retail</h2>
+<p>A normal shop sells what is on the shelf. An optical store sells something that does not exist yet. The frame is in stock, but the finished product — frame plus two lenses cut to one person's prescription — is manufactured after the sale, often in an outside lab. So one transaction binds together a clinical record, three physical items (the frame and two lens blanks), an advance payment, and a delivery promise a few days away.</p>
+<p>Generic billing software handles the money and nothing else. Optical software is built around the job, not the invoice, and every module hangs off that job record.</p>
+
+<h2 id="the-prescription-record">The prescription record: entered once, kept for years</h2>
+<p>Everything starts with the eye test. For each eye, the optometrist records sphere (SPH, the main corrective power), cylinder (CYL) and axis for astigmatism, the addition power (ADD) used in bifocal and progressive lenses, and sometimes prism. On top of the clinical figures sit the fitting measurements: pupillary distance (PD), often measured separately for each eye, and fitting height, which decides where the progressive corridor sits in the frame.</p>
+<p>Good software stores these as structured fields, not a scanned card. Structured fields can be validated — an axis must fall between 1 and 180 degrees — and compared across visits, so the optometrist sees how a customer's power has changed over the years. Each prescription is dated, tied to who wrote it, and kept in history with the newest marked active.</p>
+
+<h2 id="frame-inventory-by-variant">Frame inventory: counted by variant, not by model</h2>
+<p>Frame stock looks simple until you count it. One model comes in four colours and three eye sizes, each with its own bridge width and temple length. Counted by model, the store thinks it has twelve frames; counted by variant, it has none in the colour the customer wants. Optical software tracks every variant as its own SKU, usually with a barcode, its cost, its tray position, and whether it is on display, in a drawer, or out with a customer on approval.</p>
+<p>When a frame is attached to a job, its stock is reserved immediately, so two counters cannot sell the same last piece. Reorder alerts and reports then show which brands sell and which colours are dead stock, before slow variants become a clearance problem.</p>
+
+<h2 id="lens-catalogue-and-pricing">The lens catalogue: where pricing gets complicated</h2>
+<p>Lenses are where optical pricing multiplies. The same prescription can be made as single vision, bifocal, or progressive; in materials from standard 1.50 index up to thin 1.74; with anti-reflective, scratch-resistant, or blue-cut coatings; tinted or clear. Each combination has its own price and its own code at the lab, and some prices change with the power range — a high-power lens costs more than a mild one.</p>
+<p>The software holds this as a catalogue with price rules, so the quote follows the dispenser's choices automatically. It also makes the stock-versus-lab decision: many stores keep finished single-vision lenses in common powers for same-day jobs, and the system checks whether a prescription can be filled from stock or must be surfaced to order. That check decides whether delivery is promised this evening or in four days.</p>
+
+<h2 id="lab-orders-and-job-tracking">Lab orders: following every pair to collection</h2>
+<p>Once the customer pays an advance, the job moves through a clear sequence: ordered, sent to lab, received back, checked, edged and fitted into the frame, ready, and collected. Each stage is a status on the job record, with the lab's reference number and the expected ready date attached. Staff stop phoning the lab every evening, because the overdue list is one screen: every job past its promised date, with the customer to call.</p>
+<p>When lenses return, they are verified on a lensmeter against the prescription before fitting — catching a lab error at the counter is far cheaper than on the customer's face. The balance is tied to the job, so a pair cannot be marked delivered while money is still owed.</p>
+<p>Remakes are logged against the original job with reason and cost. Over months, that log shows whether remakes cluster around one lens design, one lab, or one measurement step.</p>
+
+<h2 id="contact-lenses-recalls-and-aftercare">Contact lenses, recalls, and aftercare</h2>
+<p>Contact lens wearers run on a different clock: brand, base curve, diameter, power, and the date their supply runs out. Tracking supply-end dates lists wearers due a reorder before they buy elsewhere. The same recall engine reminds spectacle customers when their next eye test is due.</p>
+<p>Aftercare — adjustments, warranty repairs, fitting notes — is logged on the same file, so any staff member can see what was done last time.</p>
+
+<h2 id="what-to-look-for">What to look for in optical store software</h2>
+<p>The test of any system is whether it models the job properly: structured prescriptions with history, frame stock by variant, lens price rules that match your lab, lab tracking with promised dates, remake logging, and role-based access so only the owner sees margins. A store that gets those right spends its evenings serving customers instead of chasing paper.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="faq-prescription-fields">What prescription details does optical software store?</h3>
+<p>For each eye: sphere (SPH), cylinder (CYL), axis, addition power (ADD) for bifocals and progressives, and prism where needed, plus fitting measurements such as pupillary distance and fitting height. Records are dated and kept in history so changes across visits are visible.</p>
+<h3 id="faq-lab-tracking">How does the software track lens orders sent to a lab?</h3>
+<p>Each pair is a job with a status — ordered, sent to lab, received, checked on the lensmeter, fitted, ready, collected — along with the lab reference and promised date. An overdue list shows every job past its date without phoning the lab.</p>
+<h3 id="faq-frame-stock">Why is frame inventory tracked by variant?</h3>
+<p>One frame model comes in several colours and sizes, and customers buy a specific variant. Tracking each colour-size combination as its own SKU, reserved the moment it is attached to a job, prevents selling a frame that is no longer actually in stock.</p>
+<h3 id="faq-stock-vs-lab">Can some glasses really be ready the same day?</h3>
+<p>Yes, when the prescription falls within the finished lens powers the store keeps on the shelf, typically common single-vision ranges. The software checks stock against the entered prescription and tells staff whether the job is same-day or must go to the lab.</p>
+
+<h2 id="talk-to-us">Building software for a store like this?</h2>
+<p>InRay Labs builds retail and service software where the record has to be right every time — prescriptions, orders, stock, and payments in one flow. If you run an optical store or a chain and your jobs still live on paper envelopes, <a href="https://inraylabs.com/#contact">talk to us</a> about what a proper job record would do for your counter.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory",
+  "description": "How optical store software works: prescriptions entered once, frame stock by variant, lens pricing, lab tracking and recalls in one live job record daily.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-23",
+  "mainEntityOfPage": "https://inraylabs.com/blog/how-optical-store-software-works/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What prescription details does optical software store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each eye: sphere (SPH), cylinder (CYL), axis, addition power (ADD) for bifocals and progressives, and prism where needed, plus fitting measurements such as pupillary distance and fitting height. Records are dated and kept in history so changes across visits are visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the software track lens orders sent to a lab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each pair is a job with a status \u2014 ordered, sent to lab, received, checked on the lensmeter, fitted, ready, collected \u2014 along with the lab reference and promised date. An overdue list shows every job past its date without phoning the lab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is frame inventory tracked by variant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One frame model comes in several colours and sizes, and customers buy a specific variant. Tracking each colour-size combination as its own SKU, reserved the moment it is attached to a job, prevents selling a frame that is no longer actually in stock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can some glasses really be ready the same day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when the prescription falls within the finished lens powers the store keeps on the shelf, typically common single-vision ranges. The software checks stock against the entered prescription and tells staff whether the job is same-day or must go to the lab."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/squad-selection-by-spreadsheet-and-how-team-management-fixes-it/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">Squad Selection by Spreadsheet — and How Team Management With Player Cards and Purse Tracking Fixes It</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-pharmacy-management-software-works.jpg" alt="How Pharmacy Management Software Works: Prescriptions, Stock and Compliance" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-pharmacy-management-software-works/">How Pharmacy Management Software Works: Prescriptions, Stock and Compliance</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does pharmacy management software work? One prescription record drives safety checks, FEFO batch picking, controlled-medicine registers and live stock.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>October 29, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-dental-clinic-software-works.jpg" alt="How Dental Clinic Software Works: Chairs, Treatment Charts and Recall Reminders" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-dental-clinic-software-works/">How Dental Clinic Software Works: Chairs, Treatment Charts and Recall Reminders</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How does dental clinic software work? Chair scheduling, tooth charts, multi-visit treatment plans, lab tracking, part billing and recall reminders — explained.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 21, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/how-nursery-and-childcare-management-software-works.jpg" alt="How Nursery and Childcare Management Software Works: Attendance, Meals and Parent Updates" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/how-nursery-and-childcare-management-software-works/">How Nursery and Childcare Management Software Works: Attendance, Meals and Parent Updates</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">How nursery and childcare software works: attendance, meals, naps, safe pickup, staff ratios and parent updates in one live record for every child daily.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 20, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
