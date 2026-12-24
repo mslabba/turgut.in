@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://inraylabs.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters</title>
+      <link>https://inraylabs.com/blog/ai-agents-now-review-their-own-code/</link>
+      <guid>https://inraylabs.com/blog/ai-agents-now-review-their-own-code/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.</description>
+      <category>SaaS Architecture</category>
+    </item>
+    <item>
       <title>How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory</title>
       <link>https://inraylabs.com/blog/how-optical-store-software-works/</link>
       <guid>https://inraylabs.com/blog/how-optical-store-software-works/</guid>

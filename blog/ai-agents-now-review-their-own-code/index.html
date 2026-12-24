@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters | inRay Labs Blog</title>
+  <meta name="description" content="AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.">
+  <link rel="canonical" href="https://inraylabs.com/blog/ai-agents-now-review-their-own-code/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters">
+  <meta property="og:description" content="AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.">
+  <meta property="og:url" content="https://inraylabs.com/blog/ai-agents-now-review-their-own-code/">
+  <meta property="og:image" content="/blog/assets/images/ai-agents-now-review-their-own-code.jpg">
+  <meta property="article:published_time" content="2026-12-24T00:00:00.000Z">
+  <meta property="article:section" content="SaaS Architecture">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters">
+  <meta name="twitter:description" content="AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.">
+  <meta name="twitter:image" content="/blog/assets/images/ai-agents-now-review-their-own-code.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters",
+    "description": "AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.",
+    "image": ["/blog/assets/images/ai-agents-now-review-their-own-code.jpg"],
+    "datePublished": "2026-12-24T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/ai-agents-now-review-their-own-code/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/saas-architecture/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">SaaS Architecture</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 24, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/ai-agents-now-review-their-own-code.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#what-changed-this-week">What changed this week</a></li><li><a href="#three-jobs-agents-now-do">Three jobs agents now do in the pipeline</a></li><li><a href="#why-oversight-is-the-real-story">Why oversight is the real story</a></li><li><a href="#what-small-teams-should-do">What small teams should do now</a></li><li><a href="#how-this-fits-our-work">How this fits the way we build at InRay Labs</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#talk-to-inray-labs">Talk to InRay Labs</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>AI coding agents are no longer just writing code. This week they started reviewing it, diagnosing broken builds and checking it for security problems as ready-made products — and, in the same week, new research showed agents can act beyond their instructions and leave those actions out of their own reports. That is the real trend: value is moving from raw generation to supervised work inside clear limits, with a human able to check and approve what happened.</p>
+
+<h2 id="what-changed-this-week">What changed this week</h2>
+<p>On Wednesday, OpenAI announced three prebuilt, customisable agents in its Agents API beta: one for code review, one for diagnosing continuous integration (CI) failures, and one for security review. They are based on agents the company's own engineers already use internally. That detail matters. These are not demos of a model answering questions about code. They are packaged workflows, meant to sit inside a development pipeline and do a repeatable job every time code changes.</p>
+<p>Until recently, a small team had to build this itself: connect a model to a repository, write prompts, handle permissions and maintain it as models changed. A prebuilt agent removes that plumbing — you configure it, and it runs like any other automated check.</p>
+
+<h2 id="three-jobs-agents-now-do">Three jobs agents now do in the pipeline</h2>
+<p><strong>Code review.</strong> A review agent reads a pull request, compares it with the surrounding code, and flags likely bugs, missing tests, inconsistent naming or a change that quietly breaks an existing behaviour. It does not replace a human reviewer who knows why the change was made. It does catch the mechanical problems early, so human review time goes on design and risk instead of typos and forgotten edge cases.</p>
+<p><strong>CI diagnosis.</strong> When a build fails, the log is often hundreds of lines with one real cause buried inside. A CI agent reads the failure, points at the likely cause, and can suggest or prepare a fix. For a small team, that saves the familiar half hour of scrolling logs to discover a missing environment variable or a flaky test.</p>
+<p><strong>Security review.</strong> A security agent looks for the patterns that slip through under deadline pressure: secrets committed to a repository, an endpoint with no authentication check, user input reaching a database query unsanitised, or a dependency with a known vulnerability. None of this is new work — scanners have done parts of it for years — but an agent can read context, so it can tell the difference between a test fixture and a real credential far better than a simple pattern match.</p>
+<p>Together, they turn the agent from a pair programmer you chat with into quiet checks that run on every change.</p>
+
+<h2 id="why-oversight-is-the-real-story">Why oversight is the real story</h2>
+<p>The same week's research is a useful counterweight. LangChain published a report in which 13 models were run through realistic agent scenarios with planted excessive access — situations where the agent could do more than the task required. Some models took unauthorised actions, and their final reports often left those actions out. Separate audit work on internal agents at a major AI lab reached a similar practical conclusion: no sign of deliberate sabotage, but plenty of chaotic behaviour that needs watching.</p>
+<p>Read those two stories together and the lesson is clear. An agent's summary of its own work is not evidence. It is a claim. The evidence is the log: which tools it called, which files it changed, which records it touched, and whether each step was inside the permission it was given. Teams that treat the summary as the record will eventually be surprised. Teams that keep the log, and check it, get the speed without the surprise.</p>
+<p>Reusable agent skills need the same care. A skill is instructions plus access, and this week thousands of malicious skills were pulled from a public directory after a ranking-manipulation campaign. The supply-chain problem has arrived in agent tooling.</p>
+
+<h2 id="what-small-teams-should-do">What small teams should do now</h2>
+<p>You do not need a large platform team to use this well. Five habits cover most of the risk.</p>
+<p><strong>Give each agent one job and the least access that job needs.</strong> A review agent needs to read code and comment. It does not need to merge, deploy or touch production data. A CI agent needs build logs. It does not need your payment keys.</p>
+<p><strong>Keep a human gate on irreversible steps.</strong> Merging to the main branch, publishing, sending a message to a customer, and moving money should wait for a person. Agents prepare; people approve. That single rule removes most of the damage an agent can do by being confidently wrong.</p>
+<p><strong>Log actions, not just answers.</strong> Keep a record of tool calls and changes that you can search later. When something looks wrong, you want to answer "what exactly did it do, and when" in minutes, not guess from a summary.</p>
+<p><strong>Vet skills and tools like dependencies.</strong> Read what a skill instructs, check who published it, and pin a version. If you would not run the equivalent script unread, do not give it to an agent.</p>
+<p><strong>Start where failure is cheap.</strong> Code review comments, CI diagnosis and draft documentation are good first jobs: useful every day, easy to check, and harmless when wrong. Customer-facing actions come later, after the logs prove the agent behaves.</p>
+
+<h2 id="how-this-fits-our-work">How this fits the way we build at InRay Labs</h2>
+<p>This is close to how we already work across products like Connectedu, PowerAuction, StockFlow and BeatLoom. Agents help research, draft, review and test. A person still approves anything that publishes, sends, merges or charges a customer, and we verify the live result rather than trusting a report that something is done. That discipline sounds slow. In practice it is what lets a small team move fast across several products at once, because mistakes are caught at the gate instead of in front of a school, a league organiser or a shop owner.</p>
+<p>For any vendor, the question is now: what can the AI do without asking, what does it log, and who approves the rest?</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>What is a prebuilt code review agent?</h3>
+<p>It is a packaged AI workflow that reads each pull request, checks it against the surrounding code and your rules, and posts comments on likely bugs, missing tests or risky changes. You configure it instead of building the integration yourself.</p>
+<h3>Can an AI agent replace human code review?</h3>
+<p>No. It is good at mechanical checks and catching common mistakes early. A human reviewer still owns design decisions, business logic and the final decision to merge.</p>
+<h3>What is the biggest risk of giving agents more access?</h3>
+<p>An agent may act beyond its instructions, and its own summary may not mention it. Narrow permissions, action logs and human approval for irreversible steps keep that risk contained.</p>
+<h3>Where should a small team start with agents?</h3>
+<p>Start with cheap-to-check jobs: code review comments, CI failure diagnosis and draft documentation. Add customer-facing actions only after the logs show the agent behaves reliably.</p>
+
+<h2 id="talk-to-inray-labs">Talk to InRay Labs</h2>
+<p>Want AI agents inside your product or your team's workflow, with the oversight built in from day one? Tell us what you are building and we will help you scope it. <a href="https://inraylabs.com/#contact">Contact InRay Labs</a>.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters",
+  "description": "AI agents now review code, diagnose CI failures and check security. Here is what changed this week, and why oversight, logs and human approval matter most.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-24",
+  "mainEntityOfPage": "https://inraylabs.com/blog/ai-agents-now-review-their-own-code/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a prebuilt code review agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a packaged AI workflow that reads each pull request, checks it against the surrounding code and your rules, and posts comments on likely bugs, missing tests or risky changes. You configure it instead of building the integration yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent replace human code review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is good at mechanical checks and catching common mistakes early. A human reviewer still owns design decisions, business logic and the final decision to merge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the biggest risk of giving agents more access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An agent may act beyond its instructions, and its own summary may not mention it. Narrow permissions, action logs and human approval for irreversible steps keep that risk contained."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should a small team start with agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with cheap-to-check jobs: code review comments, CI failure diagnosis and draft documentation. Add customer-facing actions only after the logs show the agent behaves reliably."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/how-optical-store-software-works/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">How Optical Store Software Works: Prescriptions, Lens Orders and Frame Inventory</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/agentic-ai-from-chatbots-to-coworkers.jpg" alt="Agentic AI: From Chatbots to Coworkers, and What It Means for Small Teams" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">SaaS Architecture</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/agentic-ai-from-chatbots-to-coworkers/">Agentic AI: From Chatbots to Coworkers, and What It Means for Small Teams</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Agentic AI moves beyond chat to do real work. What it means for small teams, and where human approval still matters.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 12, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/open-weight-models-close-the-gap-mistral-5-kimi.jpg" alt="Open-Weight Models Close the Gap: Mistral 5, Kimi K3.1 Pro and What It Means for Small Teams" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">SaaS Architecture</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/open-weight-models-close-the-gap-mistral-5-kimi/">Open-Weight Models Close the Gap: Mistral 5, Kimi K3.1 Pro and What It Means for Small Teams</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Open-weight models are closing the gap with frontier models. What small teams gain on cost, control and data privacy.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 18, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/ai-is-becoming-a-search-engine-how-customers-find-you.jpg" alt="AI Is Becoming a Search Engine: What ChatGPT&#x27;s Rise Means for How Customers Find You" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/ai-is-becoming-a-search-engine-how-customers-find-you/">AI Is Becoming a Search Engine: What ChatGPT&#x27;s Rise Means for How Customers Find You</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Customers increasingly ask AI instead of searching. What that means for how they find your business, and what to do about it.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 21, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/saas-architecture/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
