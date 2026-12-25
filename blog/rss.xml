@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://inraylabs.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Purchase Bills in a Drawer, and How Photo-to-Stock Entry with Costing Fixes It</title>
+      <link>https://inraylabs.com/blog/purchase-bills-in-a-drawer-and-how-photo-to-stock-entry-fixes-it/</link>
+      <guid>https://inraylabs.com/blog/purchase-bills-in-a-drawer-and-how-photo-to-stock-entry-fixes-it/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Purchase bills in a drawer mean wrong stock and stale costs. See how StockFlow turns a bill photo into a reviewed stock entry with true costing, same day.</description>
+      <category>Product Insights</category>
+    </item>
+    <item>
       <title>AI Agents Now Review Their Own Code: Code Review, CI and Security Agents — and Why Oversight Matters</title>
       <link>https://inraylabs.com/blog/ai-agents-now-review-their-own-code/</link>
       <guid>https://inraylabs.com/blog/ai-agents-now-review-their-own-code/</guid>
