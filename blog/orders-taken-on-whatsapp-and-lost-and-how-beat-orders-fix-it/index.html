@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It | inRay Labs Blog</title>
+  <meta name="description" content="WhatsApp orders get lost between voice notes and group chats. BeatLoom books beat orders at the shop counter and tracks collections against the same outlet.">
+  <link rel="canonical" href="https://inraylabs.com/blog/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It">
+  <meta property="og:description" content="WhatsApp orders get lost between voice notes and group chats. BeatLoom books beat orders at the shop counter and tracks collections against the same outlet.">
+  <meta property="og:url" content="https://inraylabs.com/blog/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it/">
+  <meta property="og:image" content="/blog/assets/images/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it.jpg">
+  <meta property="article:published_time" content="2026-12-28T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It">
+  <meta name="twitter:description" content="WhatsApp orders get lost between voice notes and group chats. BeatLoom books beat orders at the shop counter and tracks collections against the same outlet.">
+  <meta name="twitter:image" content="/blog/assets/images/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It",
+    "description": "WhatsApp orders get lost between voice notes and group chats. BeatLoom books beat orders at the shop counter and tracks collections against the same outlet.",
+    "image": ["/blog/assets/images/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it.jpg"],
+    "datePublished": "2026-12-28T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 28, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#how-whatsapp-orders-get-lost">How WhatsApp orders get lost</a></li><li><a href="#why-collections-drift-away-from-orders">Why collections drift away from orders</a></li><li><a href="#how-beat-orders-work-in-beatloom">How beat orders work in BeatLoom</a></li><li><a href="#collections-recorded-against-the-same-outlet">Collections recorded against the same outlet</a></li><li><a href="#what-changes-for-the-retailer">What changes for the retailer</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li class="toc-h3"><a href="#faq-whatsapp-orders">Why do orders taken on WhatsApp get lost?</a></li><li class="toc-h3"><a href="#faq-beat-order">What is a beat order?</a></li><li class="toc-h3"><a href="#faq-collections-tracking">How does collections tracking work in BeatLoom?</a></li><li class="toc-h3"><a href="#faq-retailer-app">Do retailers need to install an app?</a></li><li><a href="#talk-to-inray-labs">Talk to InRay Labs</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>Orders taken on WhatsApp get lost because a chat thread is not an order book: quantities sit between voice notes, prices are typed from memory, and nobody can tell at the end of the day which orders were billed, delivered or paid for. BeatLoom fixes this by moving the order to the moment of the shop visit — the salesman books it against the day's beat, the office sees it instantly, and collections are recorded against the same outlet, so an order and its payment can never drift apart.</p>
+
+<h2 id="how-whatsapp-orders-get-lost">How WhatsApp orders get lost</h2>
+<p>For most distributors and small manufacturers, WhatsApp is where the selling day actually happens. A retailer sends "send 10 cases, same as last time". The salesman forwards it to the godown group. Someone replies with a thumbs-up. A photo of a handwritten slip follows an hour later. By evening, three different people hold three different versions of the same order, and none of them is complete.</p>
+<p>The failure is rarely carelessness. A chat app has no structure for the things an order needs: which outlet, which items, what quantity, what price, what scheme applied, and whether the shop already owes money from the last delivery. When those details live in free text, every order has to be re-read, re-typed and re-checked by a person — and the one message that scrolls past during a busy afternoon becomes a shop that never got its stock.</p>
+<p>The cost shows up quietly. A missed order is lost sales that nobody reports. A wrong quantity means a return trip. An order taken without checking the outlet's outstanding balance means more credit given to a shop that is already overdue. And because the record is a chat, there is no clean way to answer a simple question a week later: what did this shop order, and did they pay?</p>
+
+<h2 id="why-collections-drift-away-from-orders">Why collections drift away from orders</h2>
+<p>Orders and payments usually travel on separate paths. The order goes through WhatsApp, the delivery goes on a paper challan, and the collection — cash, cheque or UPI — is noted in the salesman's diary or a separate message to the owner. Reconciling the three at month-end means matching names, dates and amounts by hand.</p>
+<p>That gap is where money leaks. A part-payment gets recorded against the wrong bill. An old balance is forgotten because nobody saw it when the new order was taken. The owner asks how much is outstanding in the market, and the honest answer is that nobody knows until someone sits down with the notebooks. For a business selling on credit to hundreds of outlets, that unknown is the business.</p>
+
+<h2 id="how-beat-orders-work-in-beatloom">How beat orders work in BeatLoom</h2>
+<p>BeatLoom, our field-sales platform at InRay Labs, starts from the beat: the fixed route of outlets a salesman covers on a given day. Each morning the salesman opens the day's beat on his phone and sees the shops in route order, with each outlet's last order and outstanding balance already on the screen.</p>
+<p>At the shop, he checks in — BeatLoom records the visit with a geofenced check-in, so the office knows the visit happened — and books the order item by item from the product list, with the current price in front of him. There is no "same as last time" to interpret and no price to remember. The moment he saves, the order is visible to the office and the godown. Nobody waits for the evening phone call, and nobody re-types a chat message into a billing system.</p>
+<p>Because the order is attached to the outlet and the beat, the day's picture builds itself: which shops were visited, which ordered, which were skipped, and what each salesman booked. The same discipline we built into Connectedu for school communication and PowerAuction for live bidding is what makes the selling day readable in BeatLoom.</p>
+
+<h2 id="collections-recorded-against-the-same-outlet">Collections recorded against the same outlet</h2>
+<p>When the salesman collects payment, he records it in BeatLoom against the same outlet, on the same visit: cash, cheque or UPI, and the amount. The outlet's outstanding balance updates immediately, so the next order is taken with the true balance in view — not last month's notebook figure.</p>
+<p>For the owner, this turns collections from a month-end reconciliation exercise into a daily number. How much came in today, from which outlets, collected by whom, and which balances are ageing past their credit period — all of it is on one dashboard, because every order and every payment entered the system at the shop counter, not at the end of the day from memory.</p>
+<p>It also changes the conversation with the salesman. Instead of asking whether shops were visited and orders were taken, the owner can see coverage, orders and collections side by side, beat by beat. A beat that visits every shop but collects poorly is a different problem from one that skips shops, and structured records tell them apart.</p>
+
+<h2 id="what-changes-for-the-retailer">What changes for the retailer</h2>
+<p>Retailers do not need to learn a new system. They still deal with the same salesman at the same counter. What changes is reliability: the order they placed is the order that arrives, the price quoted is the price billed, and when they pay, the payment is recorded against their account on the spot instead of being argued about a month later.</p>
+<p>WhatsApp does not disappear from the business — it is still the right tool for a quick message or a scheme announcement. It just stops being the order book. The order book is BeatLoom, where an order has an outlet, items, a price, a salesman and a payment status, and where nothing depends on a message being noticed in a busy group chat.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="faq-whatsapp-orders">Why do orders taken on WhatsApp get lost?</h3>
+<p>A chat thread has no structure for outlet, items, quantity, price or outstanding balance, so every order must be re-read and re-typed by hand. Messages scroll past, versions conflict between the salesman, office and godown, and missed or wrong orders are only discovered when the shop complains.</p>
+<h3 id="faq-beat-order">What is a beat order?</h3>
+<p>A beat is the fixed route of outlets a salesman covers on a given day. A beat order is booked during that visit, against that outlet, item by item with current prices — so the office sees it instantly and it stays linked to the shop's balance and collections.</p>
+<h3 id="faq-collections-tracking">How does collections tracking work in BeatLoom?</h3>
+<p>The salesman records each payment — cash, cheque or UPI — against the outlet during the visit. The outstanding balance updates immediately, and the owner sees daily collections, ageing balances and salesman-wise performance on one dashboard.</p>
+<h3 id="faq-retailer-app">Do retailers need to install an app?</h3>
+<p>No. Retailers keep dealing with the salesman at the counter as before. BeatLoom is used by the sales team and the office; the retailer simply gets the right delivery and a payment record that matches.</p>
+
+<h2 id="talk-to-inray-labs">Talk to InRay Labs</h2>
+<p>If your orders live in WhatsApp groups and your collections live in a notebook, BeatLoom can put both on one screen — beat plans, shop check-ins, orders and collections for your whole sales team. <a href="https://inraylabs.com/#contact">Talk to InRay Labs</a> about setting it up for your distribution business.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Orders Taken on WhatsApp and Lost, and How Beat Orders with Collections Tracking Fix It",
+  "description": "WhatsApp orders get lost between voice notes and group chats. BeatLoom books beat orders at the shop counter and tracks collections against the same outlet.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-28",
+  "mainEntityOfPage": "https://inraylabs.com/blog/orders-taken-on-whatsapp-and-lost-and-how-beat-orders-fix-it/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do orders taken on WhatsApp get lost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A chat thread has no structure for outlet, items, quantity, price or outstanding balance, so every order must be re-read and re-typed by hand. Messages scroll past, versions conflict between the salesman, office and godown, and missed or wrong orders are only discovered when the shop complains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a beat order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A beat is the fixed route of outlets a salesman covers on a given day. A beat order is booked during that visit, against that outlet, item by item with current prices \u2014 so the office sees it instantly and it stays linked to the shop's balance and collections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does collections tracking work in BeatLoom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The salesman records each payment \u2014 cash, cheque or UPI \u2014 against the outlet during the visit. The outstanding balance updates immediately, and the owner sees daily collections, ageing balances and salesman-wise performance on one dashboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do retailers need to install an app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Retailers keep dealing with the salesman at the counter as before. BeatLoom is used by the sales team and the office; the retailer simply gets the right delivery and a payment record that matches."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/ai-shopping-agents-are-coming-for-the-checkout/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">AI Shopping Agents Are Coming for the Checkout: What Amazon&#x27;s U-Turn Means for Small Stores</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/no-proof-your-salesman-visited-the-shop.jpg" alt="No Proof Your Salesman Visited the Shop, and How Beat Plans with Geofenced Check-Ins Fix It" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/no-proof-your-salesman-visited-the-shop/">No Proof Your Salesman Visited the Shop, and How Beat Plans with Geofenced Check-Ins Fix It</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">Beat plans with geofenced check-ins, orders and collections give owners proof of every shop visit.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>November 30, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/purchase-bills-in-a-drawer-and-how-photo-to-stock-entry-fixes-it.jpg" alt="Purchase Bills in a Drawer, and How Photo-to-Stock Entry with Costing Fixes It" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/purchase-bills-in-a-drawer-and-how-photo-to-stock-entry-fixes-it/">Purchase Bills in a Drawer, and How Photo-to-Stock Entry with Costing Fixes It</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">StockFlow turns a photo of a purchase bill into stock entry with costing, instead of bills piling up in a drawer.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 25, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/ai-shopping-agents-are-coming-for-the-checkout.jpg" alt="AI Shopping Agents Are Coming for the Checkout: What Amazon&#x27;s U-Turn Means for Small Stores" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/ai-shopping-agents-are-coming-for-the-checkout/">AI Shopping Agents Are Coming for the Checkout: What Amazon&#x27;s U-Turn Means for Small Stores</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">AI shopping agents are starting to buy on behalf of customers. What that means for small stores selling online.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 27, 2026</span>
+          <span>&bull;</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
