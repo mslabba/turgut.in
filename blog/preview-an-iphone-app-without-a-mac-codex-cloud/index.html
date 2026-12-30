@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams | inRay Labs Blog</title>
+  <meta name="description" content="Codex Cloud now previews iPhone apps with no Mac or Xcode setup. What changed on 28 December, what it still cannot do, and why small teams should care.">
+  <link rel="canonical" href="https://inraylabs.com/blog/preview-an-iphone-app-without-a-mac-codex-cloud/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams">
+  <meta property="og:description" content="Codex Cloud now previews iPhone apps with no Mac or Xcode setup. What changed on 28 December, what it still cannot do, and why small teams should care.">
+  <meta property="og:url" content="https://inraylabs.com/blog/preview-an-iphone-app-without-a-mac-codex-cloud/">
+  <meta property="og:image" content="/blog/assets/images/preview-an-iphone-app-without-a-mac-codex-cloud.jpg">
+  <meta property="article:published_time" content="2026-12-30T00:00:00.000Z">
+  <meta property="article:section" content="Product Insights">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams">
+  <meta name="twitter:description" content="Codex Cloud now previews iPhone apps with no Mac or Xcode setup. What changed on 28 December, what it still cannot do, and why small teams should care.">
+  <meta name="twitter:image" content="/blog/assets/images/preview-an-iphone-app-without-a-mac-codex-cloud.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="https://inraylabs.com/images/turgut-logo.svg">
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-variant": "#e0e3e5",
+            "on-surface": "#191c1e",
+            "outline": "#777587",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-tertiary-container": "#d1dcf4",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-tertiary-fixed": "#111c2d",
+            "secondary-fixed-dim": "#d2bbff",
+            "secondary": "#712ae2",
+            "tertiary-container": "#566175",
+            "surface-dim": "#d8dadc",
+            "tertiary-fixed": "#d8e3fb",
+            "on-secondary-fixed": "#25005a",
+            "surface-container-low": "#f2f4f6",
+            "surface-container": "#eceef0",
+            "tertiary": "#3e495d",
+            "outline-variant": "#c7c4d8",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#8a4cfc",
+            "surface-container-highest": "#e0e3e5",
+            "on-background": "#191c1e",
+            "surface-container-high": "#e6e8ea",
+            "on-surface-variant": "#464555",
+            "surface": "#f7f9fb",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#0f0069",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#3c475a",
+            "primary-container": "#4f46e5",
+            "secondary-fixed": "#eaddff",
+            "tertiary-fixed-dim": "#bcc7de",
+            "on-primary": "#ffffff",
+            "primary": "#3525cd",
+            "surface-tint": "#4d44e3",
+            "background": "#f7f9fb",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "inverse-primary": "#c3c0ff",
+            "on-secondary-container": "#fffbff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-sm": ["Geist"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "display-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams",
+    "description": "Codex Cloud now previews iPhone apps with no Mac or Xcode setup. What changed on 28 December, what it still cannot do, and why small teams should care.",
+    "image": ["/blog/assets/images/preview-an-iphone-app-without-a-mac-codex-cloud.jpg"],
+    "datePublished": "2026-12-30T00:00:00.000Z",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammed Shihabudeen Labba"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "inRay Labs Blog",
+      "url": "https://inraylabs.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://inraylabs.com/blog/preview-an-iphone-app-without-a-mac-codex-cloud/"
+    }
+  }
+  </script>
+
+  <!-- Blog-specific styles -->
+  <link rel="stylesheet" href="/blog/assets/css/blog-base.css">
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container mesh-gradient overflow-x-hidden">
+
+  <nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/20 dark:border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+  <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+    <a href="https://inraylabs.com" class="flex items-center gap-3 group">
+      <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+      <span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface-variant">InRay Labs</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/about">About Us</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#products">Products</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#services">Services</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#industries">Industries</a>
+      <a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="https://inraylabs.com/#process">Process</a>
+      <a class="text-primary font-semibold transition-colors duration-200" href="/blog/">Blog</a>
+    </div>
+    <a href="https://inraylabs.com/#contact" class="primary-gradient px-6 py-2.5 rounded-full text-on-primary font-label-sm text-label-sm shadow-lg hover:shadow-primary-container/20 hover:scale-105 transition-all">
+      Book a Demo
+    </a>
+  </div>
+</nav>
+
+
+  <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+      <a href="https://inraylabs.com" class="hover:text-primary underline transition-colors">Home</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/" class="hover:text-primary underline transition-colors">Blog</a>
+      <span class="text-xs opacity-50">/</span>
+      <a href="/blog/category/product-insights/" class="hover:text-primary underline transition-colors">Product Insights</a>
+      <span class="text-xs opacity-50">/</span>
+      <span class="text-on-surface font-medium truncate max-w-xs">You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams</span>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-10 max-w-4xl">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 inline-block mb-4">Product Insights</span>
+      <h1 class="text-headline-md md:text-headline-lg font-bold text-on-surface tracking-tight mb-4 leading-tight">You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams</h1>
+      <div class="flex flex-wrap items-center gap-4 text-body-md text-on-surface-variant border-b border-outline-variant/30 pb-6">
+        <span class="font-semibold text-on-surface">By Muhammed Shihabudeen Labba</span>
+        <span>•</span>
+        <span>December 30, 2026</span>
+        <span>•</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    
+    <div class="mb-12 rounded-2xl overflow-hidden border border-outline-variant/40 shadow-lg max-w-4xl">
+      <img src="/blog/assets/images/preview-an-iphone-app-without-a-mac-codex-cloud.jpg" onerror="this.onerror=null; this.src='../assets/images/how-job-aggregators-work.jpg';" alt="You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams" class="w-full max-h-[500px] object-cover">
+    </div>
+    
+
+    <!-- Content & TOC Sidebar Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Sidebar TOC -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="sticky top-28 glass-card p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+          <h4 class="font-bold text-on-surface text-body-lg mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">toc</span>
+            <span>Table of Contents</span>
+          </h4>
+          <nav class="toc-nav text-body-md text-on-surface-variant space-y-2">
+            <div class="ice-toc-card">
+  <div class="ice-toc-header">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line>
+      <line x1="3" y1="12" x2="3.01" y2="12"></line>
+      <line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Table of Contents</span>
+  </div>
+  <nav class="ice-toc-nav">
+    <ul><li><a href="#what-openai-announced">What OpenAI actually announced</a></li><li><a href="#preview-is-not-the-app">A preview is not the app</a></li><li><a href="#why-the-first-step-was-the-expensive-one">Why the first step was the expensive one</a></li><li><a href="#what-this-means-for-small-teams">What this means for small teams</a></li><li><a href="#how-to-use-it-well">How to use it well, and what to watch</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#talk-to-inray-labs">Have an app idea you want to test?</a></li></ul>
+  </nav>
+</div>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Article Body -->
+      <article class="lg:col-span-8 order-1 lg:order-2 ice-post-content font-body-md text-on-surface leading-relaxed prose prose-slate max-w-none prose-headings:font-bold prose-p:leading-relaxed">
+        <p>For years, the first step to making an iPhone app was not an idea. It was buying a Mac. That changed this week: since 28 December 2026, OpenAI's Codex Cloud can write an iPhone or iPad app from a plain description and show you a live, tappable preview beside the chat — in a browser, or on the phone itself — with no Mac and no Xcode setup. Shipping still needs Apple's own tools, but the expensive first barrier to <em>trying</em> an app idea has just fallen.</p>
+
+<h2 id="what-openai-announced">What OpenAI actually announced</h2>
+<p>On 28 December, OpenAI's developer account put it in one line: you can now build and preview iPhone apps from your iPhone, with no Xcode setup required. In practice, you start a Codex Cloud task, describe the app screen by screen, and ask for a preview. A live version appears next to the conversation. You tap the buttons, scroll the lists, then ask for changes in plain words — move this, rename that, add a search box — and the preview updates.</p>
+<p>Because Codex Cloud runs on OpenAI's computers rather than yours, the device in your hand stops mattering. A Windows laptop, a Linux machine, or the phone itself can all drive the same task. On a phone, the preview opens through a private link. It is available to ChatGPT Plus, Pro and Business users with Codex Cloud access, not Free or Go plans, and cloud environments are still created on desktop or web first.</p>
+
+<h2 id="preview-is-not-the-app">A preview is not the app — and that distinction matters</h2>
+<p>OpenAI is plain about the limit, and so should we be. Opening the preview link does not install anything on your phone. To build, sign and install the native app — and to send it to TestFlight or the App Store — you still need a Mac running Xcode, Apple's development environment, along with Apple's developer membership. The browser preview also covers only part of SwiftUI, Apple's app-building toolkit, and Android and Apple Watch previews are not supported.</p>
+<p>So this is not "anyone can ship an iPhone app from a chat window." It is something narrower and, for most businesses, more useful: anyone can now <em>test whether an app idea works</em> before spending money on the hardware, the developer account and the weeks of setup that used to come first.</p>
+
+<h2 id="why-the-first-step-was-the-expensive-one">Why the first step was the expensive one</h2>
+<p>Ask any small team that has considered an app and you will hear the same story. The idea is clear — a parent app for a school, a booking app for a clinic, an order app for a shop. What stops them is everything before the first screen: buying a Mac, installing and updating Xcode, learning enough Swift to be dangerous, or paying an agency for a prototype just to see whether the idea holds together.</p>
+<p>That is exactly the stage Codex Cloud previews compress. A school owner can describe the attendance, fee and notice screens, tap through them that evening, and discover — cheaply — that parents want the homework screen first. The questions that kill app projects are usually not technical; they are whether the screens make sense to real users, and those can now be asked on day one.</p>
+
+<h2 id="what-this-means-for-small-teams">What this means for small teams building real products</h2>
+<p>At InRay Labs we build products like Connectedu, our school platform with parent and teacher apps, and PowerAuction, our live sports auction platform. The lesson from both is that the prototype is where the product is really decided. Features that look essential in a meeting turn out to be clutter on a phone screen. The faster a team can put a tappable version in front of a real person, the fewer wrong features get built properly.</p>
+<p>Tools like this preview shorten that loop for everyone, including teams with no iOS developer at all. They do not shorten the rest of the work. A real app still needs a safe backend, accounts, payments, notifications, offline behaviour and App Store review. None of that appears in a preview, and none is optional once customers depend on the app: the sketch got cheaper; the building still takes engineering.</p>
+
+<h2 id="how-to-use-it-well">How to use it well, and what to watch</h2>
+<p>If you try it, treat the preview as a question-answering tool, not a shortcut to launch. Describe one job the app must do, not twenty. Put the preview in front of three real users and watch where their thumbs hesitate. Save the code to a repository rather than leaving it in a cloud task. Keep a list of everything the preview cannot show — logins, payments, notifications, data — because that list is your real scope.</p>
+<p>Two cautions are worth keeping. First, a preview that only covers part of SwiftUI can flatter an idea: a screen that works in the browser may behave differently, or cost far more, as a native app. Second, generated code still needs a human owner to read, secure and maintain it. The teams that benefit most will use the cheap prototype to make better decisions, then hand them to engineers who can ship properly.</p>
+<p>The Mac is no longer the price of admission to an iPhone app idea. That is a genuine change, and it arrived in the last week of the year. What you do with the idea once you can see it on your phone — that part is still, happily, a human job.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>Can I really preview an iPhone app without a Mac now?</h3>
+<p>Yes. Since 28 December 2026, Codex Cloud users on ChatGPT Plus, Pro or Business can describe an iPhone or iPad app and try a live preview in a browser or on their phone, with no Xcode setup. The preview runs in the browser; it does not install the app.</p>
+<h3>Do I still need a Mac to publish an app on the App Store?</h3>
+<p>Yes. Building, signing and installing the native app, and submitting it to TestFlight or the App Store, still requires a Mac with Xcode and an Apple developer membership. The new feature removes the barrier to prototyping, not the requirements for shipping.</p>
+<h3>Does the preview show the whole app faithfully?</h3>
+<p>Not always. Reports on the launch say the browser preview supports only part of SwiftUI, so screens using unusual hardware or system features may not preview accurately. Android and Apple Watch previews are not supported.</p>
+<h3>What should a small business do with this?</h3>
+<p>Use it to test whether your app idea makes sense to real users before spending on hardware or a full build. Then plan properly for the parts a preview cannot show: accounts, data, payments, notifications and App Store review.</p>
+
+<h2 id="talk-to-inray-labs">Have an app idea you want to test?</h2>
+<p>InRay Labs builds school, sports, retail and event platforms — including Connectedu and PowerAuction — from first prototype to App Store release. If you have an app idea and want help turning a preview into a product your customers can rely on, <a href="https://inraylabs.com/#contact">talk to us</a>.</p>
+
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "You Can Now Preview an iPhone App Without a Mac: What Codex Cloud Changes for Small Teams",
+  "description": "Codex Cloud now previews iPhone apps with no Mac or Xcode setup. What changed on 28 December, what it still cannot do, and why small teams should care.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammed Shihabudeen Labba"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "InRay Labs"
+  },
+  "datePublished": "2026-12-30",
+  "mainEntityOfPage": "https://inraylabs.com/blog/preview-an-iphone-app-without-a-mac-codex-cloud/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I really preview an iPhone app without a Mac now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since 28 December 2026, Codex Cloud users on ChatGPT Plus, Pro or Business can describe an iPhone or iPad app and try a live preview in a browser or on their phone, with no Xcode setup. The preview runs in the browser; it does not install the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still need a Mac to publish an app on the App Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Building, signing and installing the native app, and submitting it to TestFlight or the App Store, still requires a Mac with Xcode and an Apple developer membership. The new feature removes the barrier to prototyping, not the requirements for shipping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the preview show the whole app faithfully?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not always. Reports on the launch say the browser preview supports only part of SwiftUI, so screens using unusual hardware or system features may not preview accurately. Android and Apple Watch previews are not supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a small business do with this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use it to test whether your app idea makes sense to real users before spending on hardware or a full build. Then plan properly for the parts a preview cannot show: accounts, data, payments, notifications and App Store review."
+      }
+    }
+  ]
+}
+</script>
+
+
+        <!-- Tags -->
+        <div class="mt-12 pt-6 border-t border-outline-variant/30 flex flex-wrap items-center gap-2">
+          <span class="text-sm font-semibold text-on-surface-variant mr-2">Tags:</span>
+          <a href="/blog/tag/saas/" class="ice-tag-pill">#SaaS</a> <a href="/blog/tag/inray-labs/" class="ice-tag-pill">#InRay Labs</a> <a href="/blog/tag/architecture/" class="ice-tag-pill">#Architecture</a> </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+  
+      <a href="/blog/how-tyre-shop-software-works/" class="glass-card p-6 rounded-2xl border border-outline-variant/40 hover:border-primary transition-all flex flex-col gap-1 text-left group">
+    <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Previous Article
+    </span>
+    <span class="font-semibold text-on-surface text-base group-hover:text-primary transition-colors line-clamp-2">How Tyre Shop Software Works: Sizes, Fitting Bays and Warranty Claims</span>
+  </a>
+</div>
+
+      </article>
+    </div>
+
+    <!-- Related Posts -->
+    <section class="mt-20 pt-12 border-t border-outline-variant/30">
+      <h3 class="text-headline-md font-bold text-on-surface mb-8">Related Articles</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+    
+    
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/ai-agents-now-review-their-own-code.jpg" alt="AI Agents Now Review Their Own Code: Code Review, CI and Security Agents, and Why Oversight Matters" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/ai-agents-now-review-their-own-code/">AI Agents Now Review Their Own Code: Code Review, CI and Security Agents, and Why Oversight Matters</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">AI agents now review, test and secure their own code. What that changes for small teams, and why human oversight still matters.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 24, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/ai-shopping-agents-are-coming-for-the-checkout.jpg" alt="AI Shopping Agents Are Coming for the Checkout: What Amazon&#x27;s U-Turn Means for Small Stores" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/ai-shopping-agents-are-coming-for-the-checkout/">AI Shopping Agents Are Coming for the Checkout: What Amazon&#x27;s U-Turn Means for Small Stores</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">AI shopping agents are starting to buy on behalf of customers. What Amazon&#x27;s change of direction means for small stores.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 27, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+    <article class="glass-card rounded-2xl overflow-hidden border border-outline-variant/40 flex flex-col h-full hover:shadow-xl transition-all">
+      <img src="/blog/assets/images/agentic-ai-from-chatbots-to-coworkers.jpg" alt="Agentic AI: From Chatbots to Coworkers, and What It Means for Small Teams" class="w-full h-48 object-cover" loading="lazy">
+      <div class="p-6 flex flex-col flex-grow">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Product Insights</span>
+        <h3 class="text-xl font-bold text-on-surface mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <a href="/blog/agentic-ai-from-chatbots-to-coworkers/">Agentic AI: From Chatbots to Coworkers, and What It Means for Small Teams</a>
+        </h3>
+        <p class="text-on-surface-variant text-body-md mb-6 flex-grow line-clamp-3">AI is moving from answering questions to doing work. What agentic AI means in practice for small teams.</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant/80 border-t border-outline-variant/30 pt-4 mt-auto">
+          <span class="font-medium">Muhammed Shihabudeen Labba</span>
+          <span>&bull;</span>
+          <span>December 12, 2026</span>
+          <span>&bull;</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </article>
+  
+  
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant/30 mt-20">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="https://inraylabs.com/images/turgut-logo.svg" alt="InRay Labs Logo" class="w-8 h-8 object-contain">
+        <span class="text-headline-md font-headline-md font-bold">InRay Labs</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant leading-relaxed">Engineering, SaaS Architecture & AI Innovations</p>
+      <div class="pt-2 text-label-sm text-on-surface-variant border-t border-outline-variant/20">
+        <p class="font-semibold text-on-surface">INRAY LABS PRIVATE LIMITED</p>
+        <p class="text-xs opacity-75">CIN: U62099KL2026PTC104994</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Navigation</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/">Home</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/about">About Us</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="/blog/">Blog</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#products">Products</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Categories</h6>
+      <ul class="space-y-3">
+        <li><a href="/blog/category/saas-architecture/">SaaS Architecture</a></li><li><a href="/blog/category/ai-and-automation/">AI & Automation</a></li><li><a href="/blog/category/product-insights/">Product Insights</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4">
+      <h6 class="font-bold text-on-surface text-label-sm uppercase tracking-wider">Legal & Contact</h6>
+      <ul class="space-y-3">
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/privacy-policy">Privacy Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/terms-and-conditions">Terms & Conditions</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/cookie-policy">Cookie Policy</a></li>
+        <li><a class="text-on-surface-variant hover:text-primary underline transition-all text-body-md" href="https://inraylabs.com/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <p class="text-on-surface-variant text-body-md">&copy; 2026 INRAY LABS PRIVATE LIMITED. All rights reserved.</p>
+    <div class="flex gap-6 text-body-md">
+      <a href="https://inraylabs.com/privacy-policy" class="text-on-surface-variant hover:text-primary">Privacy</a>
+      <a href="https://inraylabs.com/terms-and-conditions" class="text-on-surface-variant hover:text-primary">Terms</a>
+      <a href="https://inraylabs.com/cookie-policy" class="text-on-surface-variant hover:text-primary">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
