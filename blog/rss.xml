@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://inraylabs.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Your AI Coding Tool May Be Sending More Than You Think: What This Week's Opt-Out Leaks Mean for Small Teams</title>
+      <link>https://inraylabs.com/blog/ai-coding-tools-opt-out-leaks-what-small-teams-must-check/</link>
+      <guid>https://inraylabs.com/blog/ai-coding-tools-opt-out-leaks-what-small-teams-must-check/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>AI coding tools sent code and chat titles users had opted out of sharing. What this week's opt-out leaks mean for small teams, and the checks to run today.</description>
+      <category>SaaS Architecture</category>
+    </item>
+    <item>
       <title>How Driving School Software Works: Lesson Bookings, Instructor Calendars and Licence-Test Tracking</title>
       <link>https://inraylabs.com/blog/how-driving-school-software-works/</link>
       <guid>https://inraylabs.com/blog/how-driving-school-software-works/</guid>
